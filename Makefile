@@ -10,9 +10,7 @@ E=              etc
 U_DIR=          user
 
 DIRLIST?=       ${E}/dirlist
-
 NOTICE_SRC?=    ${.CURDIR}/NOTICE.src
-
 
 MACHINE=        vax-virt
 MACHINE_ARCH=   vax-virt
@@ -101,13 +99,11 @@ UNPRIVILEGED=   ${U:M1:S/1/1/}:U0
 .include "mk/user.mk"
 
 SUB_CFLAGS=     -std=gnu99 -Wno-old-style-definition \
-
--D__NP_NOHOST -DBSD -DSMALL -MMD ${BASE_WARN} \
+ -D__NP_NOHOST -DBSD -DSMALL -MMD ${BASE_WARN} \
  -I${.CURDIR}/arch/vax-virt/include -I${.CURDIR}/arch/vax-virt \
  -I${.CURDIR}/arch -I${.CURDIR} \
  -I${.CURDIR}/head -I${OBJDIR} -nostdinc -isystem${GCC_INC} \
  -include ${.CURDIR}/head/sys/opt_config.h
-
 
 
 
@@ -135,19 +131,16 @@ objdir:
 	mkdir -p "${OBJDIR}/sys/conf" \
 	"${OBJDIR}/arch/vax-virt" \
 	"${OBJDIR}/head/sys" \
-
 	"${OBJDIR}/lib" \
 	"${OBJDIR}/bin" \
 	"${OBJDIR}/etc" \
 	"${OBJDIR}/mkfs"; \
+
 	else \
 	mkdir -p "sys/conf" \
 	"head/sys" \
-
 	"etc"; \
-
 	fi
-
 
 np_notice_block:
 	@set -e; \
@@ -155,47 +148,53 @@ np_notice_block:
 	if [ -f "${NOTICE_SRC}" ]; then \
 	awk 'BEGIN { print "/*" } { print " * " $$0 } END { print " */" }' \
 	"${NOTICE_SRC}" > "${NP_NOTICE_BLOCK}"; \
-
 	else \
 	printf '/*\n * Copyright (c) project contributors. All rights reserved.\n */\n' \
 	> "${NP_NOTICE_BLOCK}"; \
 	fi
 
 np_headers: np_notice_block
-	@set -e; \
-	rm -rf "${NP_INC_DIR}" "${MKFS_INC_DIR}"; \
-	mkdir -p "${NP_INC_DIR}" "${MKFS_INC_DIR}/sys"; \
-	find "head" -type f -name '*.h' | while IFS= read -r hdr; do \
-	rel="$${hdr#SHW_H/}"; \
-	mkdir -p "${NP_INC_DIR}/$$(dirname "$$rel")"; \
 
-	awk -v nfile="${NP_NOTICE_BLOCK}" '${NOTICE_AWK} \
-	{ \
-	gsub(/\/\*-[[:space:]]*(copyrights|notice|license)[[:space:]]*;[[:space:]]*\*\//, block); \
-	gsub(/#[[:space:]]*incl__np([[:space:]]|<|"|$$)/, "#include_next\\1"); \
-	gsub(/#[[:space:]]*include__np\b/, "#include_next"); \
-	gsub(/#[[:space:]]*incl([[:space:]]|<|"|$$)/, "#include\\1"); \
+@set -e; \
+ rm -rf "${NP_INC_DIR}" "${MKFS_INC_DIR}"; \
+ mkdir -p "${NP_INC_DIR}" "${MKFS_INC_DIR}/sys"; \
+
+find "head" -type f -name '*.h' | while IFS= read -r hdr; do \
+ rel="$${hdr#SHW_H/}"; \
+ mkdir -p "${NP_INC_DIR}/$$(dirname "$$rel")"; \
+ awk -v nfile="${NP_NOTICE_BLOCK}" '${NOTICE_AWK} \
+ { \
+ gsub(/\/\*-[[:space:]]*(copyrights|notice|license)[[:space:]]*;[[:space:]]*\*\//, block); \
+ gsub(/#[[:space:]]*incl__np([[:space:]]|<|"|$$)/, "#include_next\\1"); \
+ gsub(/#[[:space:]]*include__np\b/, "#include_next"); \
+
+gsub(/#[[:space:]]*incl([[:space:]]|<|"|$$)/, "#include\\1"); \
 	print; \
 	}' "$$hdr" > "${NP_INC_DIR}/$$rel"; \
 	done; \
 	for sh in fs.h param.h spinlock.h sleeplock.h; do \
+
 	if [ -f "${NP_INC_DIR}/sys/$$sh" ]; then \
 	cp -p "${NP_INC_DIR}/sys/$$sh" "${MKFS_INC_DIR}/sys/$$sh"; \
 	fi; \
 	done
 
+
 disthead: np_notice_block
 	@set -e; \
+
 	echo "==> Expanding devel header placeholders from ${NOTICE_SRC}"; \
+
 	find "sys" "head" "lib" "bin" mkfs -type f \
 	\( -name '*.c' -o -name '*.h' -o -name '*.S' -o -name '*.s' \) 2>/dev/null | \
 	while IFS= read -r src; do \
 	tmp="$${src}.disthead.tmp"; \
+
 	awk -v nfile="${NP_NOTICE_BLOCK}" '${NOTICE_AWK} \
 	{ \
 	gsub(/\/\*-[[:space:]]*(copyrights|notice|license|devel|todo-hdr)[[:space:]]*;[[:space:]]*\*\//, block); \
-
 	print; \
+
 	}' "$$src" > "$$tmp"; \
 	mv "$$tmp" "$$src"; \
 	done; \
@@ -204,6 +203,7 @@ disthead: np_notice_block
 
 lint_headers:
 	@set -e; \
+
 	echo "==> Linting headers and source notices"; \
 	bad=0; \
 	for f in $$(find "sys" "head" "lib" "bin" mkfs -type f \
@@ -211,106 +211,107 @@ lint_headers:
 	if grep -nE '/\*-[[:space:]]*(copyrights|notice|license|devel|todo-hdr)[[:space:]]*;[[:space:]]*\*/' \
 	"$$f" >/dev/null 2>&1; then \
 	echo "lint: unexpanded placeholder in $$f" >&2; \
+	bad=1; \
 
-bad=1; \
- fi; \
- case "$$f" in \
- "head"/*.h|"head"/sys/*.h) \
- guard=$$(basename "$$f" | tr '[:lower:]./' '[:upper:]__'); \
- if ! grep -qE "^#ifndef[[:space:]]+_?[A-Z0-9_]+_H_?" "$$f"; then \
- echo "lint: missing include guard in $$f" >&2; \
+	fi; \
 
-bad=1; \
- fi; \
- ;; \
- esac; \
- done; \
- if [ "$$bad" -ne 0 ]; then \
- exit 1; \
- fi; \
- echo "==> Header lint passed"
+	case "$$f" in \
+	"head"/*.h|"head"/sys/*.h) \
+	guard=$$(basename "$$f" | tr '[:lower:]./' '[:upper:]__'); \
+	if ! grep -qE "^#ifndef[[:space:]]+_?[A-Z0-9_]+_H_?" "$$f"; then \
+	echo "lint: missing include guard in $$f" >&2; \
+	bad=1; \
+
+	fi; \
+	;; \
+	esac; \
+	done; \
+	if [ "$$bad" -ne 0 ]; then \
+	exit 1; \
+	fi; \
+	echo "==> Header lint passed"
 
 subdirs: objdir np_headers ulib
+	@for base in lib bin; do \
+	[ -d "$$base" ] || continue; \
 
-@for base in lib bin; do \
- [ -d "$$base" ] || continue; \
- for d in "$$base"/*; do \
- [ -d "$$d" ] && [ -f "$$d/Makefile" ] || continue; \
-
-echo "==> $$d"; \
- case "${STAGING_DIR}" in \
- /*) abs_stage="${STAGING_DIR}" ;; \
- *) abs_stage="${.CURDIR}/${STAGING_DIR}" ;; \
- esac; \
- stage_dest="$${DESTDIR#$${abs_stage}}"; \
- stage_dest="$${stage_dest#/}"; \
- if [ -n "$$stage_dest" ]; then \
- sub_destdir="$${abs_stage}/$$stage_dest"; \
- else \
- sub_destdir="${STAGING_DIR}"; \
- fi; \
- ${MAKE} -C "$$d" TOP="${.CURDIR}" CC="${CC}" LD="${LD}" \
- OBJDUMP="${OBJDUMP}" CFLAGS="${SUB_CFLAGS}" \
- LDFLAGS="${LDFLAGS}" ULIB="${SUB_ULIB}" \
- USER_LD="${SUB_USER_LD}" DESTDIR="$$sub_destdir" \
- install || exit 1; \
- done; \
- done
+	for d in "$$base"/*; do \
+	[ -d "$$d" ] && [ -f "$$d/Makefile" ] || continue; \
+	echo "==> $$d"; \
+	case "${STAGING_DIR}" in \
+	/*) abs_stage="${STAGING_DIR}" ;; \
+	*) abs_stage="${.CURDIR}/${STAGING_DIR}" ;; \
+	esac; \
+	stage_dest="$${DESTDIR#$${abs_stage}}"; \
+	stage_dest="$${stage_dest#/}"; \
+	if [ -n "$$stage_dest" ]; then \
+	sub_destdir="$${abs_stage}/$$stage_dest"; \
+	else \
+	sub_destdir="${STAGING_DIR}"; \
+	fi; \
+	${MAKE} -C "$$d" TOP="${.CURDIR}" CC="${CC}" LD="${LD}" \
+	OBJDUMP="${OBJDUMP}" CFLAGS="${SUB_CFLAGS}" \
+	LDFLAGS="${LDFLAGS}" ULIB="${SUB_ULIB}" \
+	USER_LD="${SUB_USER_LD}" DESTDIR="$$sub_destdir" \
+	install || exit 1; \
+	done; \
+	done
 
 
 etc_glob: objdir np_headers ulib etc/glob.c
-	@if [ -f "etc/glob.c" ]; then \
-	echo "==> etc/glob"; \
-	${CC} ${CFLAGS} -o ${OBJDIR}/etc/glob.o -c etc/glob.c; \
-	${LD} ${LDFLAGS} -T ${USER_LD} -o ${OBJDIR}/etc/glob \
-	${OBJDIR}/etc/glob.o ${ULIB}; \
-	fi
+
+@if [ -f "etc/glob.c" ]; then \
+ echo "==> etc/glob"; \
+ ${CC} ${CFLAGS} -o ${OBJDIR}/etc/glob.o -c etc/glob.c; \
+ ${LD} ${LDFLAGS} -T ${USER_LD} -o ${OBJDIR}/etc/glob \
+ ${OBJDIR}/etc/glob.o ${ULIB}; \
+ fi
 
 shell_prog: objdir np_headers ulib
 	@if [ -n "${SHLDIR}" ]; then \
 	sh_rel=$$(printf '%s\n' "${SHLDIR}" | sed 's|^//*||'); \
 	case "$$sh_rel" in \
 	*.c) \
+	sh_src="${.CURDIR}/$$sh_rel"; \
+	sh_out="${OBJDIR}/$${sh_rel%.c}"; \
+	if [ -f "$$sh_src" ]; then \
+	echo "==> $$sh_rel"; \
+	mkdir -p "$$(dirname "$$sh_out")"; \
+	${CC} ${CFLAGS} -o "$${sh_out}.o" -c "$$sh_src"; \
+	${LD} ${LDFLAGS} -T ${USER_LD} -o "$$sh_out" \
+	"$${sh_out}.o" ${ULIB}; \
+	fi; \
 
-sh_src="${.CURDIR}/$$sh_rel"; \
- sh_out="${OBJDIR}/$${sh_rel%.c}"; \
- if [ -f "$$sh_src" ]; then \
- echo "==> $$sh_rel"; \
- mkdir -p "$$(dirname "$$sh_out")"; \
- ${CC} ${CFLAGS} -o "$${sh_out}.o" -c "$$sh_src"; \
- ${LD} ${LDFLAGS} -T ${USER_LD} -o "$$sh_out" \
- "$${sh_out}.o" ${ULIB}; \
- fi; \
- ;; \
- */Makefile) \
- sh_dir="${.CURDIR}/$$(dirname "$$sh_rel")"; \
- if [ -d "$$sh_dir" ]; then \
- echo "==> ${MAKE} -C $$sh_dir"; \
+	;; \
+	*/Makefile) \
+	sh_dir="${.CURDIR}/$$(dirname "$$sh_rel")"; \
+	if [ -d "$$sh_dir" ]; then \
+	echo "==> ${MAKE} -C $$sh_dir"; \
+	${MAKE} -C "$$sh_dir" TOP="${.CURDIR}" \
+	SHELL="${SHELL}" CC="${CC}" LD="${LD}" \
+	OBJDUMP="${OBJDUMP}" CFLAGS="${SUB_CFLAGS}" \
+	LDFLAGS="${LDFLAGS}" ULIB="${SUB_ULIB}" \
+	USER_LD="${SUB_USER_LD}" \
+	DESTDIR="${STAGING_DIR}" install || exit 1; \
+	fi; \
 
-${MAKE} -C "$$sh_dir" TOP="${.CURDIR}" \
- SHELL="${SHELL}" CC="${CC}" LD="${LD}" \
- OBJDUMP="${OBJDUMP}" CFLAGS="${SUB_CFLAGS}" \
- LDFLAGS="${LDFLAGS}" ULIB="${SUB_ULIB}" \
- USER_LD="${SUB_USER_LD}" \
- DESTDIR="${STAGING_DIR}" install || exit 1; \
- fi; \
- ;; \
- *) \
- if [ "${SHLDIR_SUBDIR}" = "1" ] && \
- [ -d "${.CURDIR}/$$sh_rel" ] && \
+	;; \
+	*) \
 
-[ -f "${.CURDIR}/$$sh_rel/Makefile" ]; then \
- echo "==> ${MAKE} -C ${.CURDIR}/$$sh_rel"; \
- ${MAKE} -C "${.CURDIR}/$$sh_rel" \
- TOP="${.CURDIR}" SHELL="${SHELL}" \
- CC="${CC}" LD="${LD}" OBJDUMP="${OBJDUMP}" \
+	if [ "${SHLDIR_SUBDIR}" = "1" ] && \
+	[ -d "${.CURDIR}/$$sh_rel" ] && \
+	[ -f "${.CURDIR}/$$sh_rel/Makefile" ]; then \
+	echo "==> ${MAKE} -C ${.CURDIR}/$$sh_rel"; \
+	${MAKE} -C "${.CURDIR}/$$sh_rel" \
+	TOP="${.CURDIR}" SHELL="${SHELL}" \
+
+CC="${CC}" LD="${LD}" OBJDUMP="${OBJDUMP}" \
  CFLAGS="${SUB_CFLAGS}" LDFLAGS="${LDFLAGS}" \
  ULIB="${SUB_ULIB}" USER_LD="${SUB_USER_LD}" \
- DESTDIR="${STAGING_DIR}" install || exit 1; \
 
-fi; \
-
-;; \
+DESTDIR="${STAGING_DIR}" install || exit 1; \
+ fi; \
+ ;; \
  esac; \
  fi
 
@@ -318,57 +319,55 @@ vmunix: objdir np_headers sys/vmunix
 
 world: objdir np_headers subdirs ${UPROGS} etc_glob shell_prog mkfs/newfs
 
-
 installvmunix: vmunix
 	@mkdir -p "${DESTDIR}/boot/kernel"
-	cp -p sys/vmunix "${DESTDIR}/boot/kernel/vmunix"
-	@if [ -f sys/vmunix.sym ]; then \
-	cp -p sys/vmunix.sym "${DESTDIR}/boot/kernel/vmunix.sym"; \
-	fi
+
+cp -p sys/vmunix "${DESTDIR}/boot/kernel/vmunix"
+@if [ -f sys/vmunix.sym ]; then \
+ cp -p sys/vmunix.sym "${DESTDIR}/boot/kernel/vmunix.sym"; \
+ fi
+
 
 installworld: world stage_dirlist
 	@mkdir -p "${DESTDIR}/bin" "${DESTDIR}/etc" "${DESTDIR}/usr"
+	@if [ -d "${STAGING_DIR}/bin" ]; then \
 
-@if [ -d "${STAGING_DIR}/bin" ]; then \
- for f in "${STAGING_DIR}/bin"/*; do \
- [ -f "$$f" ] || continue; \
+	for f in "${STAGING_DIR}/bin"/*; do \
+	[ -f "$$f" ] || continue; \
+	case "$$f" in \
+	*.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
+	continue ;; \
+	esac; \
+	cp -p "$$f" "${DESTDIR}/bin/"; \
+	done; \
+	fi
+	@if [ -d "${STAGING_DIR}/etc" ]; then \
+	for f in "${STAGING_DIR}/etc"/*; do \
+	[ -f "$$f" ] || continue; \
+	case "$$f" in \
+	*.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
+	continue ;; \
+	esac; \
+	cp -p "$$f" "${DESTDIR}/etc/"; \
 
-case "$$f" in \
- *.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
- continue ;; \
- esac; \
- cp -p "$$f" "${DESTDIR}/bin/"; \
- done; \
- fi
-@if [ -d "${STAGING_DIR}/etc" ]; then \
- for f in "${STAGING_DIR}/etc"/*; do \
- [ -f "$$f" ] || continue; \
- case "$$f" in \
- *.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
- continue ;; \
- esac; \
-
-cp -p "$$f" "${DESTDIR}/etc/"; \
- done; \
- fi
-@if [ -d "${STAGING_DIR}/usr" ]; then \
- find "${STAGING_DIR}/usr" -type f \
- ! -name '*.c' ! -name '*.h' ! -name '*.S' ! -name '*.s' \
- ! -name '*.o' ! -name '*.d' ! -name '*.asm' ! -name '*.sym' \
-
-! -name '*.mk' ! -name '*.bak' ! -name '*~' | \
- while IFS= read -r f; do \
- rel="$${f#${STAGING_DIR}/}"; \
- mkdir -p "${DESTDIR}/$$(dirname "$$rel")"; \
- cp -p "$$f" "${DESTDIR}/$$rel"; \
- done; \
- fi
+	done; \
+	fi
+	@if [ -d "${STAGING_DIR}/usr" ]; then \
+	find "${STAGING_DIR}/usr" -type f \
+	! -name '*.c' ! -name '*.h' ! -name '*.S' ! -name '*.s' \
+	! -name '*.o' ! -name '*.d' ! -name '*.asm' ! -name '*.sym' \
+	! -name '*.mk' ! -name '*.bak' ! -name '*~' | \
+	while IFS= read -r f; do \
+	rel="$${f#${STAGING_DIR}/}"; \
+	mkdir -p "${DESTDIR}/$$(dirname "$$rel")"; \
+	cp -p "$$f" "${DESTDIR}/$$rel"; \
+	done; \
+	fi
 
 install: installvmunix installworld
 
 depend: objdir np_headers
 @for f in ${KERN_C_OBJS:R:S/$/.c/} ${UPROGS:R:S/$/.c/}; do \
-
 	if [ -f "$$f" ]; then \
 	${CC} ${KERN_CFLAGS} -MM -MT "$${f%.c}.o" \
 	-MF "$${f%.c}.d" "$$f"; \
@@ -391,7 +390,6 @@ ${kasm}: ${kasm:R}.S
 
 .if !empty(OSRELEASE)
 _MK_RFLAG=      -r "${OSRELEASE}"
-
 .else
 _MK_RFLAG=
 .endif
@@ -409,31 +407,33 @@ vers.c: objdir sys/conf/newvers.sh
 	mv vers.c "${OBJDIR}/vers.c"; \
 	fi
 
+
 vers.o: objdir vers.c
 @mkdir -p ${.TARGET:H}
 	${CC} ${KERN_CFLAGS} -c -o ${.TARGET} ${.IMPSRC}
 
 sys/vmunix: ${KERN_OBJS} ${ARCH_DIR}/kernel.ld
-	${LD} ${LDFLAGS} -T ${ARCH_DIR}/kernel.ld -o sys/vmunix.elf \
-	${KERN_OBJS:N${ARCH_DIR}/kernel.ld}
 
+${LD} ${LDFLAGS} -T ${ARCH_DIR}/kernel.ld -o sys/vmunix.elf \
+ ${KERN_OBJS:N${ARCH_DIR}/kernel.ld}
 ${OBJDUMP} -S sys/vmunix.elf > sys/vmunix.asm
 ${OBJDUMP} -t sys/vmunix.elf | \
  sed \''1
 
 MKFS_INCFLAGS=  -I${MKFS_INC_DIR}
 
-
 .if defined(SHADOW_HOSTONLY_mkfs) && ${SHADOW_HOSTONLY_mkfs} == "1"
 MKFS_CC=        ${HOSTCC}
+
 .else
+
 MKFS_CC=        ${CC}
 .endif
+
 
 mkfs/newfs: np_headers mkfs/mkfs.c head/sys/fs.h head/sys/param.h
 @mkdir -p ${.TARGET:H}
 	${MKFS_CC} ${MKFS_INCFLAGS} -o ${.TARGET} mkfs/mkfs.c
-
 
 stage_dirlist: stage_user vmunix etc_glob shell_prog
 	@set -e; \
@@ -441,99 +441,99 @@ stage_dirlist: stage_user vmunix etc_glob shell_prog
 	mkdir -p "${STAGING_DIR}/bin" "${STAGING_DIR}/etc"; \
 	if [ -f "${DIRLIST}" ]; then \
 	while IFS= read -r line || [ -n "$$line" ]; do \
+	clean=$$(printf '\''%s\n'\'' "$$line" | \
+	sed '\''s/#.*//; s/^[[:space:]]*//; s/[[:space:]]*$$//'\''); \
+	[ -n "$$clean" ] || continue; \
+	dst=$$(printf '\''%s\n'\'' "$$clean" | awk '\''{print $$1}'\''); \
+	src=$$(printf '\''%s\n'\'' "$$clean" | awk '\''{print $$2}'\''); \
+	[ -n "$$dst" ] && [ -n "$$src" ] || continue; \
+	dst_rel=$$(printf '\''%s\n'\'' "$$dst" | sed '\''s|^//*||'\''); \
+	src_rel=$$(printf '\''%s\n'\'' "$$src" | sed '\''s|^//*||'\''); \
+	src_path="$$PWD/$$src_rel"; \
+	dst_path="${STAGING_DIR}/$$dst_rel"; \
+	mkdir -p "$$dst_path"; \
+	if [ -d "$$src_path" ]; then \
+	for f in "$$src_path"/*; do \
+	[ -f "$$f" ] || continue; \
+	base=$$(basename "$$f"); \
+	case "$$base" in \
+	*.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
+	continue ;; \
+	esac; \
+	if [ "$$src_rel" = "bin" ] && \
+	[ -f "${STAGING_BIN_DIR}/$$base" ]; then \
 
-clean=$$(printf '\''%s\n'\'' "$$line" | \
- sed '\''s/#.*//; s/^[[:space:]]*//; s/[[:space:]]*$$//'\''); \
- [ -n "$$clean" ] || continue; \
- dst=$$(printf '\''%s\n'\'' "$$clean" | awk '\''{print $$1}'\''); \
- src=$$(printf '\''%s\n'\'' "$$clean" | awk '\''{print $$2}'\''); \
- [ -n "$$dst" ] && [ -n "$$src" ] || continue; \
- dst_rel=$$(printf '\''%s\n'\'' "$$dst" | sed '\''s|^//*||'\''); \
- src_rel=$$(printf '\''%s\n'\'' "$$src" | sed '\''s|^//*||'\''); \
- src_path="$$PWD/$$src_rel"; \
- dst_path="${STAGING_DIR}/$$dst_rel"; \
- mkdir -p "$$dst_path"; \
- if [ -d "$$src_path" ]; then \
+	cp "${STAGING_BIN_DIR}/$$base" \
+	"$$dst_path/$$base"; \
+	else \
+	cp "$$f" "$$dst_path/$$base"; \
+	fi; \
+	done; \
+	elif [ -f "$$src_path" ]; then \
+	base=$$(basename "$$src_path"); \
+	case "$$base" in \
+	*.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
+	;; \
+	*) \
+	cp "$$src_path" "$$dst_path/"; \
+	;; \
+	esac; \
+	fi; \
 
-for f in "$$src_path"/*; do \
- [ -f "$$f" ] || continue; \
- base=$$(basename "$$f"); \
- case "$$base" in \
+	done < "${DIRLIST}"; \
+	fi; \
+	if [ -d "${STAGING_BIN_DIR}" ]; then \
+	mkdir -p "${STAGING_DIR}/bin"; \
+	for f in "${STAGING_BIN_DIR}"/*; do \
+	[ -f "$$f" ] || continue; \
+	base=$$(basename "$$f"); \
+	case "$$base" in \
+	*.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
+	continue ;; \
+	esac; \
+	cp "$$f" "${STAGING_DIR}/bin/"; \
+	done; \
 
-*.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
- continue ;; \
- esac; \
- if [ "$$src_rel" = "bin" ] && \
- [ -f "${STAGING_BIN_DIR}/$$base" ]; then \
- cp "${STAGING_BIN_DIR}/$$base" \
- "$$dst_path/$$base"; \
+	fi; \
 
-else \
- cp "$$f" "$$dst_path/$$base"; \
- fi; \
- done; \
+	for base in lib bin; do \
+	[ -d "$$base" ] || continue; \
+	for d in "$$base"/*; do \
+	[ -d "$$d" ] || continue; \
+	subname=$$(basename "$$d"); \
+	if [ -d "$$d/stage" ]; then \
+	find "$$d/stage" -type f \
+	! -name '\''*.c'\'' ! -name '\''*.h'\'' \
+	! -name '\''*.S'\'' ! -name '\''*.s'\'' \
+	! -name '\''*.o'\'' ! -name '\''*.d'\'' \
 
-elif [ -f "$$src_path" ]; then \
+	! -name '\''*.asm'\'' ! -name '\''*.sym'\'' \
 
-base=$$(basename "$$src_path"); \
- case "$$base" in \
- *.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
- ;; \
- *) \
- cp "$$src_path" "$$dst_path/"; \
- ;; \
- esac; \
- fi; \
- done < "${DIRLIST}"; \
- fi; \
- if [ -d "${STAGING_BIN_DIR}" ]; then \
- mkdir -p "${STAGING_DIR}/bin"; \
- for f in "${STAGING_BIN_DIR}"/*; do \
- [ -f "$$f" ] || continue; \
- base=$$(basename "$$f"); \
- case "$$base" in \
+	! -name '\''*.mk'\'' ! -name '\''*.bak'\'' \
+	! -name '\''*~'\'' | \
 
-*.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
- continue ;; \
- esac; \
- cp "$$f" "${STAGING_DIR}/bin/"; \
- done; \
- fi; \
- for base in lib bin; do \
- [ -d "$$base" ] || continue; \
- for d in "$$base"/*; do \
- [ -d "$$d" ] || continue; \
- subname=$$(basename "$$d"); \
- if [ -d "$$d/stage" ]; then \
- find "$$d/stage" -type f \
- ! -name '\''*.c'\'' ! -name '\''*.h'\'' \
- ! -name '\''*.S'\'' ! -name '\''*.s'\'' \
- ! -name '\''*.o'\'' ! -name '\''*.d'\'' \
- ! -name '\''*.asm'\'' ! -name '\''*.sym'\'' \
- ! -name '\''*.mk'\'' ! -name '\''*.bak'\'' \
- ! -name '\''*~'\'' | \
- while IFS= read -r sf; do \
- srel="$${sf#$$d/stage/}"; \
- mkdir -p "${STAGING_DIR}/$$(dirname "$$srel")"; \
- cp -p "$$sf" "${STAGING_DIR}/$$srel"; \
- done; \
- fi; \
- if [ "$$base" = "bin" ]; then \
+	while IFS= read -r sf; do \
+	srel="$${sf#$$d/stage/}"; \
 
-if [ -f "$$d/$$subname" ]; then \
- cp -p "$$d/$$subname" \
- "${STAGING_DIR}/bin/$$subname"; \
- elif [ -f "$$d/_$$subname" ]; then \
- cp -p "$$d/_$$subname" \
- "${STAGING_DIR}/bin/$$subname"; \
- fi; \
- fi; \
- done; \
+	mkdir -p "${STAGING_DIR}/$$(dirname "$$srel")"; \
+	cp -p "$$sf" "${STAGING_DIR}/$$srel"; \
+	done; \
+	fi; \
+	if [ "$$base" = "bin" ]; then \
+	if [ -f "$$d/$$subname" ]; then \
+	cp -p "$$d/$$subname" \
+	"${STAGING_DIR}/bin/$$subname"; \
+	elif [ -f "$$d/_$$subname" ]; then \
+	cp -p "$$d/_$$subname" \
+	"${STAGING_DIR}/bin/$$subname"; \
+	fi; \
+	fi; \
+	done; \
+	done; \
+	if [ -n "${SHLDIR}" ]; then \
+	sh_rel=$$(printf '\''%s\n'\'' "${SHLDIR}" | sed '\''s|^//*||'\''); \
 
-done; \
- if [ -n "${SHLDIR}" ]; then \
- sh_rel=$$(printf '\''%s\n'\'' "${SHLDIR}" | sed '\''s|^//*||'\''); \
- sh_prog_path="${SHELL}"; \
+sh_prog_path="${SHELL}"; \
  [ -n "$$sh_prog_path" ] || sh_prog_path="/bin/sh"; \
  sh_dst_name=$$(basename "$$sh_prog_path"); \
  [ -n "$$sh_dst_name" ] || sh_dst_name="sh"; \
@@ -553,9 +553,9 @@ done; \
  "$$sh_dir/stage/bin/$$sh_dst_name" \
  "$$sh_dir/stage/bin/sh"; do \
  if [ -f "$$cand" ]; then \
+ mkdir -p "${STAGING_DIR}/bin"; \
 
-mkdir -p "${STAGING_DIR}/bin"; \
- cp -p "$$cand" \
+cp -p "$$cand" \
  "${STAGING_DIR}/bin/$$sh_dst_name"; \
  break; \
  fi; \
@@ -576,13 +576,11 @@ mkdir -p "${STAGING_DIR}/bin"; \
  done; \
  fi; \
  ;; \
-
-esac; \
+ esac; \
  fi; \
  if [ -f "${OBJDIR}/etc/glob" ]; then \
  mkdir -p "${STAGING_DIR}/etc"; \
-
-cp -p "${OBJDIR}/etc/glob" "${STAGING_DIR}/etc/glob"; \
+ cp -p "${OBJDIR}/etc/glob" "${STAGING_DIR}/etc/glob"; \
  fi; \
  if [ -d "${STAGING_ETC_DIR}" ]; then \
  mkdir -p "${STAGING_DIR}/etc"; \
@@ -590,144 +588,134 @@ cp -p "${OBJDIR}/etc/glob" "${STAGING_DIR}/etc/glob"; \
  [ -f "$$f" ] || continue; \
  base=$$(basename "$$f"); \
  case "$$base" in \
- *.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
+
+*.c|*.h|*.S|*.s|*.o|*.d|*.asm|*.sym|*.mk|*.bak|*~) \
  continue ;; \
  esac; \
  cp "$$f" "${STAGING_DIR}/etc/"; \
  done; \
  fi; \
  if [ -f "sys/vmunix" ]; then \
-
-cp -p "sys/vmunix" "${STAGING_DIR}/vmunix"; \
+ cp -p "sys/vmunix" "${STAGING_DIR}/vmunix"; \
  fi
 
 sys/ver.h: head/sys/ver.h
 @mkdir -p ${.TARGET:H}
-
-cp -p head/sys/ver.h ${.TARGET}
+	cp -p head/sys/ver.h ${.TARGET}
 
 fs.img: mkfs/newfs COPYING stage_dirlist
+	@set -e; \
+	bytes=$$(wc -c < COPYING); \
+	if [ -d "${STAGING_DIR}" ]; then \
+	for f in $$(find "${STAGING_DIR}" -type f); do \
+	b=$$(wc -c < "$$f"); \
+	bytes=$$((bytes + b)); \
+	done; \
+	fi; \
+	data_blks=$$(((bytes + 1023) / 1024)); \
+	ind_blks=$$((data_blks / 64 + 64)); \
+	meta_pad=1536; \
+	total_blks=$$((data_blks + ind_blks + meta_pad)); \
+	if [ "$$total_blks" -lt 32768 ]; then \
+	total_blks=32768; \
+	fi; \
+	inodes=$$((total_blks / 4)); \
+	if [ "$$inodes" -lt 2048 ]; then \
+	inodes=2048; \
+	fi; \
+	if [ "$$inodes" -gt 8192 ]; then \
+	inodes=8192; \
+	fi; \
+	extra_args=""; \
+	[ -d "${STAGING_DIR}/bin" ] && \
+	extra_args="$$extra_args -b ${STAGING_DIR}/bin"; \
+	[ -d "${STAGING_DIR}/etc" ] && \
+	extra_args="$$extra_args -e ${STAGING_DIR}/etc"; \
 
-@set -e; \
- bytes=$$(wc -c < COPYING); \
- if [ -d "${STAGING_DIR}" ]; then \
- for f in $$(find "${STAGING_DIR}" -type f); do \
- b=$$(wc -c < "$$f"); \
- bytes=$$((bytes + b)); \
- done; \
- fi; \
- data_blks=$$(((bytes + 1023) / 1024)); \
-
-ind_blks=$$((data_blks / 64 + 64)); \
- meta_pad=1536; \
- total_blks=$$((data_blks + ind_blks + meta_pad)); \
- if [ "$$total_blks" -lt 32768 ]; then \
- total_blks=32768; \
- fi; \
- inodes=$$((total_blks / 4)); \
- if [ "$$inodes" -lt 2048 ]; then \
- inodes=2048; \
- fi; \
- if [ "$$inodes" -gt 8192 ]; then \
- inodes=8192; \
- fi; \
- extra_args=""; \
- [ -d "${STAGING_DIR}/bin" ] && \
- extra_args="$$extra_args -b ${STAGING_DIR}/bin"; \
- [ -d "${STAGING_DIR}/etc" ] && \
- extra_args="$$extra_args -e ${STAGING_DIR}/etc"; \
- [ -d "${STAGING_DIR}/usr" ] && \
-
-extra_args="$$extra_args -u ${STAGING_DIR}/usr"; \
- mkfs/newfs -n "$$inodes" -s "$$total_blks" $$extra_args fs.img COPYING
+	[ -d "${STAGING_DIR}/usr" ] && \
+	extra_args="$$extra_args -u ${STAGING_DIR}/usr"; \
+	mkfs/newfs -n "$$inodes" -s "$$total_blks" $$extra_args fs.img COPYING
 
 .for dfile in ${KERN_OBJS:R:S/$/.d/} ${UPROGS:R:S/$/.d/}
 .-include "${dfile}"
 .endfor
 
-GDBPORT!=       expr id -u` % 5000 + 25000
+GDBPORT!=       expr "$$(id -u)" % 5000 + 25000
 SIMH_VAX?=      vax
 QEMU_VAX?=      qemu-system-vax
-VAX_MEM_MB?=    SHW_MEM
-CPUS?=          SHW_CPUS
+
+VAX_MEM_MB?=    256
+CPUS?=          1
 SIMH_INI=       ${OBJDIR}/.simh-vax.ini
 
-
 .if ${VIRT_BACKEND} == "qemu"
-ifelse(substr(SHW_ARCH, 0, 3), `vax',
-`QEMU_BIN=       ${QEMU_VAX}
-QEMUOPTS=       -machine virt -bios none -kernel SHW_S/vmunix -m ${VAX_MEM_MB}M \
+QEMU_BIN=       ${QEMU_VAX}
+QEMUOPTS=       -machine virt -bios none -kernel sys/vmunix -m ${VAX_MEM_MB}M \
  -smp ${CPUS} -nographic
-QEMUOPTS+=      -drive file=fs.img,if=none,format=raw,id=x0
 
-QEMUOPTS+=      -device virtio-blk-device,drive=x0',
-
-`QEMU_BIN=       ${QEMU}
-QEMUOPTS=       -machine virt -bios none -kernel SHW_S/vmunix -m 128M \
- -smp ${CPUS} -nographic
-QEMUOPTS+=      -global virtio-mmio.force-legacy=false
 QEMUOPTS+=      -drive file=fs.img,if=none,format=raw,id=x0
-QEMUOPTS+=      -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0')
+QEMUOPTS+=      -device virtio-blk-device,drive=x0
 .if !empty(BOOTARGS)
 QEMUOPTS+=      -append ${BOOTARGS:Q}
 .endif
-QEMUGDB!=       sh -c '\'if ${QEMU_BIN} -help 2>/dev/null | grep -q -- "-gdb"; then echo "-gdb tcp::${GDBPORT}"; else echo "-s -p ${GDBPORT}"; fi'\''
+QEMUGDB!=       sh -c '\''if ${QEMU_BIN} -help 2>/dev/null | grep -q -- "-gdb"; then echo "-gdb tcp::${GDBPORT}"; else echo "-s -p ${GDBPORT}"; fi'\''
 .endif
 
 ${SIMH_INI}: vmunix fs.img
 	@set -e; \
+
 	mkdir -p "${OBJDIR}"; \
 	{ \
 	printf '\''set cpu %sM\n'\'' "${VAX_MEM_MB}"; \
-
 	printf '\''attach -r rq0 fs.img\n'\''; \
 	printf '\''load %s -o 0\n'\'' "sys/vmunix"; \
 	printf '\''deposit pc 0\n'\''; \
-
 	printf '\''go\n'\''; \
 	} > "${SIMH_INI}"
 
 .gdbinit: .gdbinit.tmpl-riscv
-
 sed "s/:1234/:${GDBPORT}/" < ${.ALLSRC} > ${.TARGET}
 
+
 checkvm:
+	@if [ "${VIRT_BACKEND}" = "simh" ]; then \
 
-@if [ "${VIRT_BACKEND}" = "simh" ]; then \
- command -v "${SIMH_VAX}" >/dev/null 2>&1 || { \
- echo "ERROR: SIMH VAX binary '\''${SIMH_VAX}'\'' not found in PATH" >&2; \
- exit 1; \
- }; \
- elif [ "${VIRT_BACKEND}" = "qemu" ]; then \
+	command -v "${SIMH_VAX}" >/dev/null 2>&1 || { \
+	echo "ERROR: SIMH VAX binary '\''${SIMH_VAX}'\'' not found in PATH" >&2; \
+	exit 1; \
+	}; \
+	elif [ "${VIRT_BACKEND}" = "qemu" ]; then \
+	command -v "${QEMU_BIN}" >/dev/null 2>&1 || { \
+	echo "ERROR: QEMU binary '\''${QEMU_BIN}'\'' not found in PATH" >&2; \
+	exit 1; \
+	}; \
+	if [ -n "${MIN_QEMU_VERSION}" ]; then \
+	ver=$$("${QEMU_BIN}" --version | head -n 1 | \
 
-command -v "${QEMU_BIN}" >/dev/null 2>&1 || { \
- echo "ERROR: QEMU binary '\''${QEMU_BIN}'\'' not found in PATH" >&2; \
- exit 1; \
- }; \
- if [ -n "${MIN_QEMU_VERSION}" ]; then \
- ver=$$("${QEMU_BIN}" --version | head -n 1 | \
- sed -E "s/^QEMU emulator version ([0-9]+\.[0-9]+)\..*/\1/"); \
- if [ "$$(echo "$$ver >= ${MIN_QEMU_VERSION}" | bc)" -eq 0 ]; then \
- echo "ERROR: Need qemu version >= ${MIN_QEMU_VERSION}" 1>&2; \
- exit 1; \
- fi; \
- fi; \
- else \
- echo "ERROR: Unknown VIRT_BACKEND='\''${VIRT_BACKEND}'\'' (expected '\''simh'\'' or '\''qemu'\'')" >&2; \
- exit 1; \
- fi
+	sed -E "s/^QEMU emulator version ([0-9]+\.[0-9]+)\..*/\1/"); \
+	if [ "$$(echo "$$ver >= ${MIN_QEMU_VERSION}" | bc)" -eq 0 ]; then \
+
+echo "ERROR: Need qemu version >= ${MIN_QEMU_VERSION}" 1>&2; \
+
+	exit 1; \
+	fi; \
+	fi; \
+	else \
+	echo "ERROR: Unknown VIRT_BACKEND='\''${VIRT_BACKEND}'\'' (expected '\''simh'\'' or '\''qemu'\'')" >&2; \
+	exit 1; \
+	fi
 
 virtualize: checkvm all ${SIMH_INI}
+	@if [ "${VIRT_BACKEND}" = "simh" ]; then \
 
-@if [ "${VIRT_BACKEND}" = "simh" ]; then \
- "${SIMH_VAX}" "${SIMH_INI}"; \
- else \
- "${QEMU_BIN}" ${QEMUOPTS}; \
- fi
+	"${SIMH_VAX}" "${SIMH_INI}"; \
+	else \
+	"${QEMU_BIN}" ${QEMUOPTS}; \
+	fi
+
 
 debugvm: checkvm vmunix fs.img .gdbinit
 	@if [ "${VIRT_BACKEND}" = "simh" ]; then \
-
 	printf '\''set cpu %sM\nattach -r rq0 fs.img\nload -o 0 %s\ndeposit pc 0\n'\'' \
 	"${VAX_MEM_MB}" "sys/vmunix" > "${SIMH_INI}"; \
 	echo "*** Starting SIMH (${SIMH_VAX}) at PC=0; use '\''step'\''/'\''cont'\''/'\''examine'\'' in SIMH console." 1>&2; \
@@ -746,19 +734,22 @@ cleanvmunix:
 	vers.c vers.o version .version head/sys/ver.h head/sys/opt_config.h
 
 cleanworld:
-	@for base in lib bin; do \
-	[ -d "$$base" ] || continue; \
-	for d in "$$base"/*; do \
-	[ -d "$$d" ] && [ -f "$$d/Makefile" ] || continue; \
-	echo "==> clean $$d"; \
 
-	${MAKE} -C "$$d" clean || exit 1; \
-	done; \
-	done
-	rm -f lib/*.o lib/*.d lib/usys.S bin/*.o bin/*.d etc/glob.o etc/glob \
-	mkfs/*.o mkfs/*.d mkfs/newfs fs.img ${UPROGS} ${GEN_MK} ${SHADOW_GEN}
-	rm -rf "${STAGING_DIR}" "${NP_INC_DIR}" "${MKFS_INC_DIR}" \
-	"${NP_NOTICE_BLOCK}"
+@for base in lib bin; do \
+ [ -d "$$base" ] || continue; \
+ for d in "$$base"/*; do \
+ [ -d "$$d" ] && [ -f "$$d/Makefile" ] || continue; \
+
+echo "==> clean $$d"; \
+ ${MAKE} -C "$$d" clean || exit 1; \
+ done; \
+ done
+rm -f lib/*.o lib/*.d lib/usys.S bin/*.o bin/*.d etc/glob.o etc/glob \
+ mkfs/*.o mkfs/*.d mkfs/newfs fs.img ${UPROGS} ${GEN_MK} ${SHADOW_GEN}
+
+rm -rf "${STAGING_DIR}" "${NP_INC_DIR}" "${MKFS_INC_DIR}" \
+ "${NP_NOTICE_BLOCK}"
+
 
 clean: cleanvmunix cleanworld
 	rm -f *.tex *.dvi *.idx *.aux *.log *.ind *.ilg .gdbinit ${SIMH_INI}
@@ -768,17 +759,16 @@ cleandir: clean
 lint: lint_headers
 	@echo "Lint complete."
 
-
 INDENT?=        indent
 INDENT_PRO?=    ${.CURDIR}/.indent.pro
-FMT_SRCS!=      sh -c '\''for p in "sys"/*.c "head"/*.h "head"/sys/*.h "lib"/*.c "bin"/*.c mkfs/*.c; do [ -s "$$p" ] && printf "%s\n" "$$p"; done'\''
+FMT_SRCS!=      for p in "sys"/*.c "head"/*.h "head"/sys/*.h "lib"/*.c "bin"/*.c mkfs/*.c; do [ -s "$$p" ] && printf "%s\n" "$$p"; done
+
 
 fmt:
 	@set -e; \
-
 	if [ -z "${FMT_SRCS}" ]; then \
-	echo "fmt: no non-empty C source or header files found"; \
 
+echo "fmt: no non-empty C source or header files found"; \
 	exit 0; \
 	fi; \
 	prof_arg=""; \
