@@ -1,0 +1,15 @@
+*~
+_*
+*.o
+*.d
+*.asm
+*.sym
+*.img
+*.dsk
+*.lo
+*.so
+*test*
+/mkfs/newfs
+/sys/vmunix*
+.gdbinit
+TAGS

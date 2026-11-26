@@ -1,0 +1,1595 @@
+PROPRIETARY RIGHTS, LICENSE BOUNDARIES AND RESTRICTED LEGEND
+________________________________________________________________________________
+THIS COMPUTER SOFTWARE PROGRAM, ASSOCIATED SOURCE CODE, OBJECT CODE, KERNEL
+	MODULES, SYSTEM UTILITIES, SCRIPTS, DATA STRUCTURES, AND ACCOMPANYING
+	TECHNICAL DOCUMENTATION (COLLECTIVELY, THE "SOFTWARE") COMPRISE SEGMENTS
+	AUTHORED BY OR ATTRIBUTED TO GLENN IVAN WALTERS ("LICENSOR") TOGETHER
+	WITH APPLICABLE COPYRIGHTS, PRIOR WORKS, AND CONTRIBUTIONS OF KENNETH
+	LANE THOMPSON, DENNIS MCALISTAIR RITCHIE, WILLIAM N. JOY ("BILL JOY"),
+	THE REGENTS OF THE UNIVERSITY OF CALIFORNIA, MASSACHUSETTS INSTITUTE OF
+	TECHNOLOGY, UNIVERSITY OF CALIFORNIA, BERKELEY COMPUTER SYSTEMS RESEARCH
+	GROUP, X WINDOW SYSTEM / X CONSORTIUM CONTRIBUTORS, AND OTHER
+	THIRD-PARTY RIGHTSHOLDERS.
+
+THIS NOTICE DOES NOT ASSERT A BLANKET PROPRIETARY CLAIM OVER SEGMENTS OF THE
+	SOFTWARE THAT ORIGINATE FROM THIRD PARTIES OR PRIOR OPEN-SOURCE,
+	ACADEMIC, OR HISTORICAL CODEBASES; SUCH PORTIONS ARE GOVERNED UNDER
+	THEIR RESPECTIVE APPLICABLE LICENSES, COPYRIGHT NOTICES, AND ATTRIBUTION
+	TERMS. WITH RESPECT TO LICENSOR-AUTHORED PORTIONS AND MODIFICATIONS FOR
+	WHICH LICENSOR HOLDS EXCLUSIVE RIGHTS, NO LICENSE, RIGHT, TITLE, OR
+	INTEREST IS GRANTED BY IMPLICATION, ESTOPPEL, COURSE OF DEALING, OR
+	OTHERWISE, EXCEPT AS EXPRESSLY SET FORTH IN A VALID, EXECUTED, AND
+	SUBSISTING WRITTEN LICENSE AGREEMENT ISSUED BY LICENSOR OR UNDER
+	APPLICABLE GOVERNING LICENSE TERMS.
+
+ANY REPRODUCTION, DUPLICATION, TRANSMISSION, PUBLICATION, DISTRIBUTION,
+	SUBLICENSING, MODIFICATION, DERIVATION, REVERSE ENGINEERING,
+	DISASSEMBLY, DECOMPILATION, TRANSLATION, BENCHMARKING, PERFORMANCE
+	DISCLOSURE, OR DEPLOYMENT OF LICENSOR-PROPRIETARY PORTIONS BEYOND
+	APPLICABLE AUTHORIZED SCOPE, TERRITORY, DURATION, PROCESSOR CORE COUNT,
+	CENTRAL PROCESSING UNIT COUNT, USER COUNT, OR SEAT ENTITLEMENTS IS
+	STRICTLY PROHIBITED AND MAY CONSTITUTE COPYRIGHT INFRINGEMENT,
+	MISAPPROPRIATION OF TRADE SECRETS, OR BREACH OF CONTRACT UNDER
+	APPLICABLE STATUTORY AND COMMON LAW.
+
+SYSTEM CONFIGURATIONS, KERNEL PARAMETERS, RUNTIME TELEMETRY, INSTALLATION
+	RECORDS, AND LICENSE ENTITLEMENT STATES MAY BE SUBJECT TO PERIODIC
+	COMPLIANCE VERIFICATION, INSPECTION, AND AUDIT BY LICENSOR OR LICENSOR'S
+	DULY AUTHORIZED REPRESENTATIVES UPON REASONABLE NOTICE IN ACCORDANCE
+	WITH APPLICABLE LAW AND GOVERNING WRITTEN AGREEMENTS.
+
+
+PRIMARY HOLDERS OF COPYRIGHT & GOVERNING LICENSE BOUNDARIES
+________________________________________________________________________________
+Copyright (c) 2026
+	Stephen Showalter Ivan Walters-Garlitz <showalter@garlitz.net>.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1969-1979
+	Kenneth Lane Thompson.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1971-1979
+	Dennis McAlistair Ritchie.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1978-1983
+	William N. Joy ("Bill Joy"), including for his work on the C Shell (csh)
+	and Berkeley Software Distribution system utilities.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1979, 1980, 1981, 1982, 1983, 1985, 1986, 1987, 1988, 1989, 1990,
+	1991, 1992, 1993, 1994, 1995
+	The Regents of the University of California.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Abhinavpatel00.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Takahiro Aoyagi.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Marcelo Arroyo.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Hirbod Behnam.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Silas Boyd-Wickizer.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Anton Burtsev.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to carlclone.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Ian Chen.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to clivezeng.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Dan Cross.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Cody Cutler.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Mike CAT.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Tej Chajed.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Asami Doi.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Wenyang Duan.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to echtwerner.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to eyalz800.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Nelson Elhage.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Saar Ettinger.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Alice Ferrazzi.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Nathaniel Filardo.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to flespark.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Peter Froehlich.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Yakir Goaron.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Shivam Handa.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Matt Harvey.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Bryan Henry.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to jaichenhengjie.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Jim Huang.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Matúš Jókay.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to John Jolly.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Alexander Kapshuk.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Anders Kaseorg.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to kehao95.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Wolfgang Keller.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Jungwoo Kim.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Jonathan Kimmitt.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Eddie Kohler.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Vadim Kolontsov.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Austin Liew.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Bruce Lowekamp.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to l0stman.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Pavan Maddamsetti.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Imbar Marinescu.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Yandong Mao.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Matan Shabtay.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Hitoshi Mitake.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Carmi Merimovich.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to mes900903.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Mark Morrissey.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to mtasm.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Joel Nider.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Hayato Ohhashi.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to OptimisticSide.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to papparapa.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to phosphagos.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Harry Porter.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Greg Price.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Zheng qhuo.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Quancheng.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to RayAndrew.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Jude Rich.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to segfault.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Ayan Shafqat.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Eldar Sehayek.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Yongming Shen.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Fumiya Shigemitsu.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to snoire.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Taojie.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Cam Tenny.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to tyfkda.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Warren Toomey.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Stephen Tu.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Alissa Tung.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Rafael Ubal.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to unicornx.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Amane Uehara.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Pablo Ventura.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Luc Videau.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Xi Wang.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to WaheedHafez.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Keiichi Watanabe.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Lucas Wolf.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Nicolas Wolovick.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to wxdao.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Grant Wu.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to x653.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Andy Zhang.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Jindong Zhang.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Icenowy Zheng.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to ZhUyU1997.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology
+	(Massachusetts Institute of Technology Computer Science and Artificial
+	Intelligence Laboratory Parallel and Distributed Operating Systems xv6
+	group)
+	Gratitude to Zou Chang Wei.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Elan Amir.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	J.T. Anderson.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Ken Arnold.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Jon Bentley.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Jerry Berkman.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Dan Bernstein.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Keith E. Brandt.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Earl Cohen.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Michael Cooper.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Robert Paul Corbett.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Eric Cooper.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Stuart Cracraft.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Will Crowther.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Len Edmondson.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Edward A. Estes.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Kevin Fall.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Akito Fujita.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Keith Gabryelski.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Jim Gillogly.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Rob Gingell.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Rob Gurwitz.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Guy Harris.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	John Heidemann.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Trent Hein.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Dirk Husemann.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	W. Kahan.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Peter Kessler.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Masayuki Koba.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Case Larsen.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Casey Leedom.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Craig Leres.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Mark Linton.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Zhishun Alex Liu.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Rick Macklem.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Eamonn McManus.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Colin L. McMaster.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	S. McDonald.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Peter McIlroy.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Doug McIlroy.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Shigeto Mochida.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Noah Morgan.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Adam S. Moskowitz.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Keith Muller.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Mike Muuss.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Bill Nesheim.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	K.C. Ng.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Landon Curt Noll.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Jim R. Oldroyd.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Vern Paxson.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Jan-Simon Pendry.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Rob Pike.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Marciano Pitargue.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Jef Poskanzer.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Michael Rendell.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	C. Robertson.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	John B. Roll Jr..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Asa Romberger.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Mendel Rosenblum.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Rich $alz.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Eric P. Scott.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Margo Seltzer.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Bill Shannon.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Len Shar.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Hugh A. Smith.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Henry Spencer.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Carl Staelin.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	P. Tang.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Dave Taylor.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Walter F. Tichy.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Chris Torek.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Bob Toxen.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Tom Truscott.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Kazumasa Utashiro.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Guido van Rossum.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	James A. Woods.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Don Woods.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) University of California, Berkeley Computer Systems Research Group
+	Christos Zoulas.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Mark Adler.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Adobe Systems Incorporated.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	AGE Logic, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Gerrit Jan Akkerman.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Corin Anderson.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Doug Anson.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Apollo Computer Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Ares Software Corp..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	ATI.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	AT&T, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Robert V. Baron.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	David Bateman.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Bigelow & Holmes.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Bitstream, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Jon Block.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Adam de Boor.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Manfred Brands.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Richard Burdick.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Cognition Corp..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Simon P. Cooper.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Regis Cridlig.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Robin Cutshaw.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Daniver Limited.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Daewoo Electronics Co.,Ltd..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Data General Corporation.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	David Dawes.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Jorge Delgado.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Digital Equipment Corporation.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Evans & Sutherland Computer Corporation.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Rickard E. Faith.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Erik Fortune.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Free Software Foundation, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Joseph Friedman.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Fuji Xerox Co., Ltd..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Fujitsu Limited.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Fujitsu Open Systems Solutions, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Jean-loup Gailly.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Tiago Gons.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Pascal Haible.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Harm Hanemaayer.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Randy Hendry.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Matthieu Herrb.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Hewlett-Packard Company.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Hitachi, Ltd..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	David Holland.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Philip Homburg.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Alan Hourihane.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	IBM Corporation.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	The Institute of Software, Academia Sinica.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	INTERACTIVE Systems Corporation.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Kaleb S. Keithley.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Jeff Kirk.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Marc Aurele La France.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Glenn G. Lai.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Scott Laird.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Thomas G. Lane.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Steven Lang.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Harry Langenbacher.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Patrick Lecoanet.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Sam Leffler.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Frederic Lepied.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Lexmark International, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Sebastien Marineau.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Michael P. Marking.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Kevin E. Martin.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Davor Matic.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	David McCullough.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	David McKay.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	MIPS Computer Systems, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Joe Moss.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Thomas Mueller.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Rich Murphey.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	NCR Corporation, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Netscape Communications.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Network Computing Devices, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Novell, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	NTT Software Corporation.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Number Nine Computer Corp..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	NVIDIA Corp..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Erik Nygren.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Hans Oey.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Kazuyuki (ikko-) Okamoto.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Oki Technosystems Laboratory, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	OMRON Corporation.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Open Software Foundation.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Panacea Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Prentice Hall.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Quarterdeck Office Systems.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Regents of the University of California.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Bill Reynolds.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Thomas Roell.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	The Santa Cruz Operation, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Dale Schumacher.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Paolo Severini.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	ShoGraphics, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Silicon Graphics Computer Systems, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Sony Corporation.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	SRI.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Craig Struble.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Sun Microsystems, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	SunSoft, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Tektronix, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Finn Thoegersen.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Jon Tombs.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Linus Torvalds.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	TOSHIBA Corp..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Peter Trattler.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	James Tsillas.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	UniSoft Group Limited.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	UNIX System Laboratories, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Holger Veit.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Vrije Universiteit.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Larry Wall.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	David E. Wexelblat.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Thomas Wolfram.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Henry A. Worth.
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Wyse Technology, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	The XFree86 Project, Inc..
+	Portions reserved; portions governed under their respective licenses.
+
+Copyright (c) X Window System, Version 11 Release 6.3
+	Orest Zborowski.
+	Portions reserved; portions governed under their respective licenses.
+
+
+UNITED STATES GOVERNMENT RESTRICTED RIGHTS LEGEND
+________________________________________________________________________________
+Use, duplication, reproduction, release, modification, disclosure, or transfer
+	of the Software, including technical data and computer software, by or
+	for the United States Government, including any executive department,
+	military department, agency, instrumentality, or prime or subcontractor
+	thereof, is restricted and governed by the applicable provisions of the
+	Defense Federal Acquisition Regulation Supplement (DFARS) Section
+	252.227-7013, Sub-paragraph (c)(1)(ii) (Rights in Technical Data and
+	Computer Software), and for non-Department of Defense United States
+	Government departments and agencies, Federal Acquisition Regulation
+	(FAR) Section 52.227-19(c)(1,2), or such successor, amended, or
+	replacement federal procurement regulations as may apply by operation of
+	law or contract to segments held or licensed by Licensor, subject always
+	to underlying third-party license terms where applicable.
+
+Glenn Ivan Walters 1895 Eaton Drive Avon, OH 44011 U.S.A.
+
+
+EXPORT ADMINISTRATION AND CONTROL NOTICE
+________________________________________________________________________________
+EXPORT CONTROLLED TECHNICAL DATA AND SOFTWARE: THIS SOFTWARE, INCLUDING SOURCE
+	CODE, OBJECT CODE, ENCRYPTION OR CRYPTOGRAPHIC ROUTINES IF ANY, AND
+	RELATED TECHNICAL DATA, MAY BE SUBJECT TO THE EXPORT ADMINISTRATION
+	REGULATIONS (EAR), 15 C.F.R. PARTS 730-774, INTERNATIONAL TRAFFIC IN
+	ARMS REGULATIONS (ITAR), 22 C.F.R. PARTS 120-130, SANCTIONS PROGRAMS
+	ADMINISTERED BY THE OFFICE OF FOREIGN ASSETS CONTROL (OFAC), AND OTHER
+	APPLICABLE UNITED STATES AND INTERNATIONAL EXPORT CONTROL, CUSTOMS, AND
+	SANCTIONS LAWS AND REGULATIONS. RECIPIENTS SHALL NOT EXPORT, RE-EXPORT,
+	RELEASE, DIVERT, OR TRANSFER THE SOFTWARE, DIRECTLY OR INDIRECTLY, TO
+	ANY PROHIBITED COUNTRY, DESTINATION, END-USER, OR END-USE WITHOUT FIRST
+	OBTAINING ALL REQUIRED GOVERNMENT LICENSES, PERMITS, OR WRITTEN
+	AUTHORIZATIONS.
+
+
+WARRANTY DISCLAIMER, REMEDY LIMITATION AND LIMITATION OF LIABILITY
+________________________________________________________________________________
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS FURNISHED ON
+	AN "AS IS" AND "AS AVAILABLE" BASIS WITH ALL FAULTS AND DEFECTS, AND
+	WITHOUT WARRANTY, REPRESENTATION, CONDITION, OR COVENANT OF ANY KIND,
+	WHETHER EXPRESS, IMPLIED, STATUTORY, COLLATERAL, OR OTHERWISE,
+	INCLUDING, WITHOUT LIMITATION, ANY IMPLIED WARRANTIES OR CONDITIONS OF
+	MERCHANTABILITY, MERCHANTABLE QUALITY, FITNESS FOR A PARTICULAR PURPOSE,
+	QUIET ENJOYMENT, ACCURACY, SYSTEM INTEGRATION, DATA INTEGRITY, TITLE, OR
+	NON-INFRINGEMENT OF THIRD-PARTY INTELLECTUAL PROPERTY RIGHTS, OR ANY
+	WARRANTY OR CONDITION ARISING OUT OF COURSE OF DEALING, COURSE OF
+	PERFORMANCE, OR USAGE OF TRADE. TO THE EXTENT PERMITTED BY APPLICABLE
+	LAW AND SUBJECT TO ANY NON-WAIVABLE TERMS OF GOVERNING THIRD-PARTY
+	LICENSES, LICENSOR AND THE COPYRIGHT HOLDERS DO NOT WARRANT OR REPRESENT
+	THAT THE FUNCTIONS, INTERFACES, OR OPERATIONS CONTAINED IN THE SOFTWARE
+	WILL MEET ANY REQUIREMENTS OR EXPECTATIONS, THAT OPERATION WILL BE
+	UNINTERRUPTED, TIMELY, SECURE, OR ERROR-FREE, OR THAT DEFECTS OR
+	NONCONFORMITIES WILL BE CORRECTED.
+
+TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW AND SUBJECT TO GOVERNING
+	LICENSE TERMS, IN NO EVENT SHALL LICENSOR OR ANY COPYRIGHT HOLDER,
+	AFFILIATE, AUTHOR, OR CONTRIBUTOR BE LIABLE TO ANY PERSON OR ENTITY FOR
+	ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, PUNITIVE, EXEMPLARY, OR
+	CONSEQUENTIAL DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, GOODWILL,
+	SAVINGS, BUSINESS OPPORTUNITY, USE, OR DATA, OR FOR PROCUREMENT OF
+	SUBSTITUTE GOODS OR SERVICES, OR FOR BUSINESS INTERRUPTION, HOWEVER
+	CAUSED AND UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, BREACH OF
+	WARRANTY, STRICT LIABILITY, TORT (INCLUDING NEGLIGENCE OR GROSS
+	NEGLIGENCE), OR OTHERWISE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+	DAMAGES, AND EVEN IF ANY LIMITED REMEDY FAILS OF ITS ESSENTIAL PURPOSE.
+	SEVERABILITY APPLIES TO ANY PROVISION HELD INVALID OR UNENFORCEABLE
+	WITHOUT AFFECTING THE REMAINING PROVISIONS HEREOF.
+
+
+ACKNOWLEDGMENTS AND ATTRIBUTION
+________________________________________________________________________________
+This software is based off xv6, which is inspired by John Lions's Commentary on
+	UNIX Sixth Edition (Peer to Peer Communications; International Standard
+	Book Number: 1-57398-013-7; first edition (June 14, 2000)). See also
+	https://pdos.csail.mit.edu/6.1810/, which provides pointers to on-line
+	resources for Version Six.
+
+The following individuals have made direct architectural, kernel, or subsystem
+	contributions to xv6: Russ Cox (context switching, locking), Cliff Frey
+	(multiprocessor), Xiao Yu (multiprocessor), Nickolai Zeldovich, and
+	Austin Clements.
+
+Gratitude is also extended for the bug reports, diagnostics, and patches
+	contributed to xv6 by Abhinavpatel00, Takahiro Aoyagi, Marcelo Arroyo,
+	Hirbod Behnam, Silas Boyd-Wickizer, Anton Burtsev, carlclone, Ian Chen,
+	clivezeng, Dan Cross, Cody Cutler, Mike CAT, Tej Chajed, Asami Doi,
+	Wenyang Duan, echtwerner, eyalz800, Nelson Elhage, Saar Ettinger, Alice
+	Ferrazzi, Nathaniel Filardo, flespark, Peter Froehlich, Yakir Goaron,
+	Shivam Handa, Matt Harvey, Bryan Henry, jaichenhengjie, Jim Huang, Matúš
+	Jókay, John Jolly, Alexander Kapshuk, Anders Kaseorg, kehao95, Wolfgang
+	Keller, Jungwoo Kim, Jonathan Kimmitt, Eddie Kohler, Vadim Kolontsov,
+	Austin Liew, Bruce Lowekamp, l0stman, Pavan Maddamsetti, Imbar
+	Marinescu, Yandong Mao, Matan Shabtay, Hitoshi Mitake, Carmi Merimovich,
+	mes900903, Mark Morrissey, mtasm, Joel Nider, Hayato Ohhashi,
+	OptimisticSide, papparapa, phosphagos, Harry Porter, Greg Price, Zheng
+	qhuo, Quancheng, RayAndrew, Jude Rich, segfault, Ayan Shafqat, Eldar
+	Sehayek, Yongming Shen, Fumiya Shigemitsu, snoire, Taojie, Cam Tenny,
+	tyfkda, Warren Toomey, Stephen Tu, Alissa Tung, Rafael Ubal, unicornx,
+	Amane Uehara, Pablo Ventura, Luc Videau, Xi Wang, WaheedHafez, Keiichi
+	Watanabe, Lucas Wolf, Nicolas Wolovick, wxdao, Grant Wu, x653, Andy
+	Zhang, Jindong Zhang, Icenowy Zheng, ZhUyU1997, and Zou Chang Wei.

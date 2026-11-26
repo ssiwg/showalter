@@ -1,0 +1,11 @@
+XCOMM $XConsortium: Imakefile /main/12 1996/09/28 17:18:05 rws $
+#define IHaveSubdirs
+
+    DATAFILES = fujitsu hp ibm sony sun xfree86 xfree98
+      SUBDIRS = digital sgi
+
+all::
+
+MakeXkbDir($(LIBDIR)/xkb,keycodes)
+InstallMultiple($(DATAFILES),$(LIBDIR)/xkb/keycodes)
+DependTarget()

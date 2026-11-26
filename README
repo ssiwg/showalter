@@ -1,0 +1,29 @@
+Showalter eXtensions to Berkeley Software Distribution, hereafter designated
+"Showalter", is a reimplementation of Bell Laboratories' Seventh Edition
+UNIX and 4.4BSD. The system is loosely derived from MIT's xv6, which
+itself follows the organization, conventions, and design spirit of Dennis
+MacAlistair Ritchie and Kenneth Lane Thompson's Sixth Edition UNIX.
+
+Where Seventh Edition UNIX and 4.4BSD provide the historical and systems
+lineage, Showalter reorganizes and reimplements those facilities into a
+coherent tree with an emphasis on clarity, structural transparency, and
+direct inspection of kernel and userland mechanisms. Rather than burying
+core abstractions under layers of incidental complexity, the layout keeps
+fundamental operating system primitives legible and traceable.
+
+Construction on BSD is possible via pmake, bmake, or plain make. This
+tree uses BSD make, and build targets, Makefiles, and configuration rules
+are structured around BSD make semantics rather than GNU make extensions.
+Before building or modifying components, maintainers and users should verify
+their build environment and toolchain paths so targets resolve cleanly across
+the tree.
+
+Execution is performed via `make virtualize'. Once the tree is built and
+configured, that target brings up the virtualized environment for testing,
+inspection, and experimentation.
+
+Review NOTICES carefully to determine whether this tree's license suits
+operational and distribution requirements. NOTICES records applicable
+copyright statements, terms, and conditions governing use, modification,
+and redistribution of code derived from Minix, BSD, xv6,
+and related sources.

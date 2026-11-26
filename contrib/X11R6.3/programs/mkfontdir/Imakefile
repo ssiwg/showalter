@@ -1,0 +1,18 @@
+XCOMM $TOG: Imakefile /main/11 1997/05/25 15:12:09 kaleb $
+LOCAL_LIBRARIES = $(FONTLIB)
+DEPLIBS = $(DEPFONTLIB)
+INCLUDES = -I$(FONTINCSRC) -I$(FONTLIBSRC)/include
+#if GzipFontCompression
+#if HasZlib
+       ZLIB = -lz
+#else
+       ZLIB = $(TOP)/exports/lib/LibraryTargetName(z)
+#endif
+#endif
+SYS_LIBRARIES = MathLibrary $(ZLIB)
+SRCS = mkfontdir.c
+OBJS = mkfontdir.o
+
+ComplexProgramTarget(mkfontdir)
+
+LinkBuildBinary(mkfontdir)

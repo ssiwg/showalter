@@ -1,0 +1,56 @@
+TOP_SRCDIR?=	${.CURDIR}/../..
+TOP_BUILDDIR?=	${.CURDIR}/../..
+
+SHAREOWN?=      root
+SHAREGRP?=      wheel
+BINOWN?=        root
+BINGRP?=        wheel
+PREFIX?=	/usr/local
+BINDIR?=	${PREFIX}/bin
+LIBDIR?=	${PREFIX}/lib
+LIBEXECDIR?=	${PREFIX}/libexec
+INCLUDEDIR?=	${PREFIX}/include
+MANDIR?=	${PREFIX}/share/man/man
+
+WARNS=		0
+COPTS+=		-Wno-discarded-qualifiers
+EXEEXT?=
+BINPREFIX?=
+TARGOS?=	netbsd
+TARGOSVER?=	1
+TARGMACH?=	i386
+TARGMACHDIR?=	${TARGMACH}
+TARGET?=	i386-unknown-netbsdelf11.1
+VERSION?=	1.2.0.DEVEL
+
+MIPDIR=		${TOP_SRCDIR}/mip
+MDIR=		${TOP_SRCDIR}/arch/${TARGMACHDIR}
+COMMONDIR=	${TOP_SRCDIR}/common
+
+PCCLIBDIR=	${LIBDIR}/pcc/${TARGET}/${VERSION}/lib
+PCCINCDIR=	${LIBDIR}/pcc/${TARGET}/${VERSION}/include
+
+WARNS?=		4
+CPPFLAGS+=	-DLIBEXECDIR=\"${LIBEXECDIR}/\" \
+		-DGCC_COMPAT \
+		-DPCC_DEBUG \
+		-DINCLUDEDIR=\"${INCLUDEDIR}/\" \
+		-DPCCINCDIR=\"${PCCINCDIR}/\" \
+		-DPCCLIBDIR=\"${PCCLIBDIR}/\" \
+		-Dos_${TARGOS} \
+		-Dmach_${TARGMACH} \
+		-DTARGOSVER=${TARGOSVER} \
+		-DCXXPROGNAME=\"${BINPREFIX}p++${EXEEXT}\" \
+		-DCPPROGNAME=\"${BINPREFIX}pcpp${EXEEXT}\" \
+		-DCC0=\"${BINPREFIX}cc0${EXEEXT}\" \
+		-DCC1=\"${BINPREFIX}cc1${EXEEXT}\" \
+		-I${TOP_SRCDIR}/cc/driver \
+		-I${TOP_BUILDDIR} \
+		-I${.CURDIR} \
+		-I${TOP_SRCDIR}/os/${TARGOS} \
+		-I${MIPDIR} \
+		-I${MDIR} \
+		-I${COMMONDIR}
+
+LDADD+=		-lm
+DPADD+=		${LIBM}

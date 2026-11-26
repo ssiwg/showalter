@@ -1,0 +1,58 @@
+#	@(#)profile	5.3 (Baja) 11/24/26
+#
+# System-wide .profile for sh(1).
+
+PATH=/sbin:/usr/sbin:/bin:/usr/bin:/usr/games:/usr/local/bin:/usr/local/sbin
+export PATH
+
+HOME=${HOME:-/}
+TERM=${TERM:-vt100}
+BLOCKSIZE=K
+export HOME TERM BLOCKSIZE
+
+case "$TERM" in
+dumb|dialup|network|switch|unknown)
+	TERM=vt100
+	export TERM
+	;;
+xterm*|rxvt*|screen*|tmux*|alacritty|foot)
+	: ${TERMCAP=}
+	;;
+vt100|vt102|vt220|wsvt25|ansi)
+	;;
+*)
+	;;
+esac
+
+if [ -x /bin/stty ]; then
+	case "$TERM" in
+	dumb)
+		stty -echoe -echok 2>/dev/null || :
+		;;
+	xterm*|vt100|vt102|vt220|wsvt25|ansi)
+		stty dec new crt 2>/dev/null || stty echoe 2>/dev/null || :
+		;;
+	*)
+		stty dec crt 2>/dev/null || stty echoe 2>/dev/null || :
+		;;
+	esac
+fi
+
+umask 022
+
+if [ -r "$HOME/.profile" ]; then
+	. "$HOME/.profile"
+fi
+
+#
+# Optional quality-of-life extensions to base Berkeley Unix
+#
+# ll(){ ls -l ${1+"$@"}; }
+#
+# if [ -r /etc/motd ]; then
+#	cat /etc/motd
+# fi
+#
+# if [ -x /usr/games/fortune ]; then
+#	/usr/games/fortune -s
+# fi

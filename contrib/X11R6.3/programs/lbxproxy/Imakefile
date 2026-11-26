@@ -1,0 +1,24 @@
+XCOMM $TOG: Imakefile /main/16 1997/05/25 15:12:17 kaleb $
+
+#include <Server.tmpl>
+#define       IHaveSubdirs
+
+LBXPROXYCONFIGDIR = LbxproxyConfigSubdir
+
+#if HasZlib
+       ZLIB = -lz
+#else
+       ZLIB = $(TOP)/exports/lib/LibraryTargetName(z)
+#endif
+
+SUBDIRS = di os $(LBXPROXYCONFIGDIR)
+LBXLIBS = di/LibraryTargetName(dilbx) os/LibraryTargetName(os) $(TOP)/lib/lbxutil/LibraryTargetName(lbxutil) $(ZLIB)
+OTHERLIBS = $(ICELIB) $(XLIB)
+
+ServerTarget(lbxproxy,$(SUBDIRS),NullParameter,$(LBXLIBS),$(OTHERLIBS))
+
+DependSubdirs($(SUBDIRS))
+
+ForceSubdirs($(SUBDIRS))
+
+InstallManPage(lbxproxy,$(MANDIR))

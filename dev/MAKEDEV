@@ -1,0 +1,66 @@
+#!/bin/sh
+#
+# MAKEDEV - create device nodes under /dev using classic Bourne shell syntax.
+#
+
+PATH=/bin:/usr/bin:/etc:/dev
+export PATH
+
+umask 022
+
+mknod_cmd=/bin/mknod
+if [ ! -x "$mknod_cmd" ]; then
+        mknod_cmd=mknod
+fi
+
+if [ $# -lt 1 ]; then
+        echo "usage: MAKEDEV {console|std|all|...}" 1>&2
+        exit 1
+fi
+
+dodir()
+{
+        if [ ! -d /dev ]; then
+                mkdir /dev 2>/dev/null
+        fi
+}
+
+makecns()
+{
+        dodir
+        rm -f /dev/console
+        "$mknod_cmd" /dev/console c 1 0
+        chmod 600 /dev/console
+}
+
+makestd()
+{
+        dodir
+        makecns
+        rm -f /dev/null /dev/zero /dev/tty
+        "$mknod_cmd" /dev/null c 1 3
+        "$mknod_cmd" /dev/zero c 1 5
+        "$mknod_cmd" /dev/tty c 2 0
+        chmod 666 /dev/null /dev/zero /dev/tty
+}
+
+for dev in "$@"
+do
+        case "$dev" in
+        console)
+                makecns
+                ;;
+        std)
+                makestd
+                ;;
+        all)
+                makestd
+                ;;
+        *)
+                echo "MAKEDEV: $dev: unknown device" 1>&2
+                exit 1
+                ;;
+        esac
+done
+
+exit 0

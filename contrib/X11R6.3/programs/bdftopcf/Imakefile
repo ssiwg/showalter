@@ -1,0 +1,17 @@
+XCOMM $TOG: Imakefile /main/10 1997/05/25 15:12:03 kaleb $
+#if GzipFontCompression
+#if HasZlib
+       ZLIB = -lz
+#else
+       ZLIB = $(TOP)/exports/lib/LibraryTargetName(z)
+#endif
+#endif
+LOCAL_LIBRARIES = $(FONTLIB) $(ZLIB)
+DEPLIBS = $(DEPFONTLIB)
+INCLUDES = -I$(FONTINCSRC) -I$(FONTLIBSRC)/include
+SRCS = bdftopcf.c
+OBJS = bdftopcf.o
+
+ComplexProgramTarget(bdftopcf)
+
+LinkBuildBinary(bdftopcf)

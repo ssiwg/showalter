@@ -1,0 +1,13 @@
+XCOMM $XConsortium: Imakefile /main/15 1996/09/28 17:17:52 rws $
+#define IHaveSubdirs
+
+     TESTDATA = 
+    DATAFILES = dell everex fujitsu hp keytronic kinesis microsoft \
+		nec northgate pc sony sun winbook $(TESTDATA)
+      SUBDIRS = digital sgi
+
+all::
+
+MakeXkbDir($(LIBDIR)/xkb,geometry)
+InstallMultiple($(DATAFILES),$(LIBDIR)/xkb/geometry)
+DependTarget()

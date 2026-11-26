@@ -1,0 +1,27 @@
+XCOMM $XConsortium: Imakefile /main/25 1996/01/15 12:19:07 gildea $
+#if HasVFork
+  VFORK_DEFINES = -DHAS_VFORK
+#endif
+        DEFINES = ConnectionFlags $(VFORK_DEFINES) $(SIGNAL_DEFINES) \
+			-DBINDIR=\"$(BINDIR)\"
+        DEPLIBS = $(DEPXMULIB) $(DEPXLIB)
+LOCAL_LIBRARIES = $(XMULIB) $(XLIB)
+          SRCS1 = xinit.c 
+          OBJS1 = xinit.o 
+   SAMPLECONFIG = xinitrc
+       PROGRAMS = xinit startx $(SAMPLECONFIG)
+
+
+ComplexProgramTarget_1(xinit,$(LOCAL_LIBRARIES),NullParameter)
+
+MakeScriptFromCpp(xinitrc, -DXINITDIR=$(XINITDIR))
+MakeScriptFromCpp(startx, -DXINITDIR=$(XINITDIR))
+
+InstallNamedProg(startx,startx,$(BINDIR))
+InstallManPage(startx,$(MANDIR))
+
+#if InstallXinitConfig
+InstallNonExecFile($(SAMPLECONFIG),$(XINITDIR))
+#else
+InstallNonExecFileNoClobber($(SAMPLECONFIG),$(XINITDIR))
+#endif

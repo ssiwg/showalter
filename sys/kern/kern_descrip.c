@@ -1,0 +1,183 @@
+//
+// Support functions for system calls that involve file descriptors.
+//
+
+#include <sys/types.h>
+#include <sys/machdep.h>
+#include <sys/defs.h>
+#include <sys/param.h>
+#include <sys/fs.h>
+#include <sys/vfs.h>
+#include <sys/spinlock.h>
+#include <sys/sleeplock.h>
+#include <sys/file.h>
+#include <sys/stat.h>
+#include <sys/proc.h>
+
+struct devsw devsw[NDEV];
+struct {
+  struct spinlock lock;
+  struct file file[NFILE];
+} ftable;
+
+void
+fileinit(void)
+{
+  initlock(&ftable.lock, "ftable");
+}
+
+// Allocate a file structure.
+struct file *
+filealloc(void)
+{
+  struct file *f;
+
+  acquire(&ftable.lock);
+  for (f = ftable.file; f < ftable.file + NFILE; f++) {
+    if (f->ref == 0) {
+      f->ref = 1;
+      release(&ftable.lock);
+      return f;
+    }
+  }
+  release(&ftable.lock);
+  return 0;
+}
+
+// Increment ref count for file f.
+struct file *
+filedup(struct file *f)
+{
+  acquire(&ftable.lock);
+  if (f->ref < 1)
+    panic("filedup");
+  f->ref++;
+  release(&ftable.lock);
+  return f;
+}
+
+// Close file f.  (Decrement ref count, close when reaches 0.)
+void
+fileclose(struct file *f)
+{
+  struct file ff;
+
+  acquire(&ftable.lock);
+  if (f->ref < 1)
+    panic("fileclose");
+  if (--f->ref > 0) {
+    release(&ftable.lock);
+    return;
+  }
+  ff = *f;
+  f->ref = 0;
+  f->st_type = FD_NONE;
+  release(&ftable.lock);
+
+  if (ff.st_type == FD_PIPE) {
+    pipeclose(ff.pipe, ff.writable);
+  } else if (ff.st_type == FD_INODE || ff.st_type == FD_DEVICE) {
+    if (ff.vp) {
+      begin_op();
+      vrele((struct vnode *)ff.vp);
+      end_op();
+    }
+  }
+}
+
+// Get metadata about file f.
+// addr is a user virtual address, pointing to a struct stat.
+int
+filestat(struct file *f, uint64 addr)
+{
+  struct proc *p = myproc();
+  struct stat st;
+
+  if (f->st_type == FD_INODE || f->st_type == FD_DEVICE) {
+    struct vnode *vp = (struct vnode *)f->vp;
+    if (!vp)
+      return -1;
+    memset(&st, 0, sizeof(st));
+    if (VOP_GETATTR(vp, &st) < 0)
+      return -1;
+    if (copyout(p->pagetable, p->sz, addr, (char *)&st, sizeof(st)) < 0)
+      return -1;
+    return 0;
+  }
+  return -1;
+}
+
+// Read from file f.
+// addr is a user virtual address.
+int
+fileread(struct file *f, uint64 addr, int n)
+{
+  int r = 0;
+
+  if (f->readable == 0 || n < 0)
+    return -1;
+
+  if (f->st_type == FD_PIPE) {
+    r = piperead(f->pipe, addr, n);
+  } else if (f->st_type == FD_DEVICE) {
+    if (f->major < 0 || f->major >= NDEV || !devsw[f->major].read)
+      return -1;
+    r = devsw[f->major].read(1, addr, n);
+  } else if (f->st_type == FD_INODE) {
+    struct vnode *vp = (struct vnode *)f->vp;
+    if (!vp)
+      return -1;
+    if ((r = VOP_READ(vp, 1, addr, f->off, (uint)n)) > 0)
+      f->off += r;
+  } else {
+    panic("fileread");
+  }
+
+  return r;
+}
+
+// Write to file f.
+// addr is a user virtual address.
+int
+filewrite(struct file *f, uint64 addr, int n)
+{
+  int r, ret = 0;
+
+  if (f->writable == 0 || n < 0)
+    return -1;
+
+  if (f->st_type == FD_PIPE) {
+    ret = pipewrite(f->pipe, addr, n);
+  } else if (f->st_type == FD_DEVICE) {
+    if (f->major < 0 || f->major >= NDEV || !devsw[f->major].write)
+      return -1;
+    ret = devsw[f->major].write(1, addr, n);
+  } else if (f->st_type == FD_INODE) {
+    struct vnode *vp = (struct vnode *)f->vp;
+    if (!vp)
+      return -1;
+    int max = ((MAXOPBLOCKS - 1 - 1 - 2) / 2) * BSIZE;
+    int i = 0;
+    while (i < n) {
+      int n1 = n - i;
+      if (n1 > max)
+        n1 = max;
+
+      begin_op();
+      r = VOP_WRITE(vp, 1, addr + i, f->off, (uint)n1);
+      if (r > 0)
+        f->off += r;
+      end_op();
+
+      if (r != n1) {
+        break;
+      }
+      i += r;
+    }
+    ret = (i == n ? n : -1);
+  } else {
+    panic("filewrite");
+  }
+
+  return ret;
+}

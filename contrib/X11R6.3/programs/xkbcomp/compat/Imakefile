@@ -1,0 +1,10 @@
+XCOMM $TOG: Imakefile /main/4 1997/06/14 06:35:53 kaleb $
+
+     DATAFILES = accessx basic complete default iso9995 japan keypad \
+		 misc mousekeys norepeat pc xtest
+
+all::
+
+MakeXkbDir($(LIBDIR)/xkb,compat)
+InstallMultiple($(DATAFILES),$(LIBDIR)/xkb/compat)
+DependTarget()

@@ -1,0 +1,49 @@
+XCOMM $XConsortium: Imakefile /main/56 1996/11/26 16:07:54 swick $
+#include <Server.tmpl>
+
+#if HasShm
+  SHMSRCS = shm.c
+  SHMOBJS = shm.o
+#endif
+#ifdef XFree86Version
+  VIDMODESRCS = xf86vmode.c
+  VIDMODEOBJS = xf86vmode.o
+#endif
+#if BuildAppgroup
+  APPGROUPSRCS = appgroup.c
+  APPGROUPOBJS = appgroup.o
+#endif
+#if BuildXCSecurity
+    SECURITYSRCS = security.c
+    SECURITYOBJS = security.o
+ SERVERCONFIGDIR = ServerConfigDir
+   POLICYFILEDEF = -DDEFAULTPOLICYFILE=\"$(SERVERCONFIGDIR)/SecurityPolicy\"
+#endif
+
+       SRCS = shape.c $(SHMSRCS) mbuf.c \
+              mitmisc.c xtest.c xtest1di.c xtest1dd.c sleepuntil.c \
+	      bigreq.c sync.c xcmisc.c $(VIDMODESRCS) $(SECURITYSRCS) \
+	      $(APPGROUPSRCS) xprint.c
+       OBJS = shape.o $(SHMOBJS) mbuf.o \
+              mitmisc.o xtest.o xtest1di.o xtest1dd.o sleepuntil.o \
+              bigreq.o sync.o xcmisc.o $(VIDMODEOBJS) $(SECURITYOBJS) \
+	      $(APPGROUPOBJS) xprint.o
+   INCLUDES = -I../include -I$(XINCLUDESRC) -I$(EXTINCSRC)
+   LINTLIBS = ../dix/llib-ldix.ln ../os/llib-los.ln
+
+NormalLibraryObjectRule()
+NormalLibraryTarget(ext,$(OBJS))
+LintLibraryTarget(ext,$(SRCS))
+NormalLintTarget($(SRCS))
+
+#if BuildXCSecurity
+SpecialCObjectRule(security,$(ICONFIGFILES),$(POLICYFILEDEF))
+#endif
+
+InstallLinkKitLibrary(ext,$(LINKKITDIR)/lib)
+
+#if BuildXCSecurity && InstallSecurityConfig
+InstallNonExecFile(SecurityPolicy,$(SERVERCONFIGDIR))
+#endif
+
+DependTarget()
