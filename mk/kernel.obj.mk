@@ -15,6 +15,6 @@ KERN_C_OBJS=    $S/kern/machdep.o $S/dev/cons.o $S/kern/subr_prf.o \
                 $S/kern/kern_descrip.o $S/miscfs/fifofs/fifo_vnops.o $S/kern/kern_exec.o \
                 $S/kern/sys_generic.o $S/kern/kern_time.o $S/dev/plic.o \
                 $S/dev/virtio_disk.o $S/kern/kern_sysctl.o $S/kern/imgact_elf.o \
-                $S/kern/imgact_bang.o
+                $S/kern/imgact_bang.o $S/_stack_chk.o
 
 KERN_OBJS=      ${KERN_ASM} ${KERN_C_OBJS} vers.o

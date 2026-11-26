@@ -1,42 +1,126 @@
-#!/bin/sh -
+#!/usr/bin/perl
 
-AWK_SCRIPT=${FIXTAB_AWK:-./fixtab.awk}
 
-usage()
-{
-	printf '%s\n' "usage: fixtab.sh [-a awkfile] file [file ...]" >&2
-	exit 1
+$quiet = 0;
+@files = ();
+
+while ($#ARGV >= 0) {
+    $arg = shift(@ARGV);
+    if ($arg eq '--') {
+        push(@files, @ARGV);
+        @ARGV = ();
+    } elsif ($arg eq '-q') {
+        $quiet = 1;
+    } elsif ($arg =~ /^-/) {
+        &usage();
+    } else {
+        push(@files, $arg);
+    }
 }
 
-while getopts "a:" opt; do
-	case "$opt" in
-	a)
-		AWK_SCRIPT=$OPTARG
-		;;
-	*)
-		usage
-		;;
-	esac
-done
-shift "$((OPTIND - 1))"
+&usage() if ($#files < 0);
 
-if [ "$#" -lt 1 ]; then
-	usage
-fi
+foreach $target (@files) {
+    if (! -f $target) {
 
-if [ ! -f "$AWK_SCRIPT" ]; then
-	printf '%s\n' "fixtab.sh: cannot find awk script: $AWK_SCRIPT" >&2
-	exit 1
-fi
+        die "fixtab: cannot open file: $target\n";
+    }
+    &fixtab_file($target);
+}
+exit 0;
 
-for target in "$@"; do
-	if [ ! -f "$target" ]; then
-		printf '%s\n' "fixtab.sh: cannot open file: $target" >&2
-		exit 1
-	fi
+sub usage {
+    die "usage: fixtab [-q] file [file ...]\n";
+}
 
-	dir=$(dirname "$target")
-	tmp=$(mktemp "${dir}/.fixtab.XXXXXX")
-	awk -f "$AWK_SCRIPT" "$target" > "$tmp"
-	mv "$tmp" "$target"
-done
+
+sub fixtab_file {
+    local($path) = @_;
+    local($line, $in_recipe, $prev_cont, $stripped, @out);
+
+
+    open(IN, $path) || die "fixtab: cannot open $path: $!\n";
+    $in_recipe = 0;
+    $prev_cont = 0;
+    @out = ();
+
+    while (<IN>) {
+        $line = $_;
+        $line =~ s/\r?\n$//;
+
+
+        if ($line =~ /^[ \t]*$/) {
+            $in_recipe = 0 unless ($prev_cont);
+            $prev_cont = 0;
+            push(@out, '');
+            next;
+        }
+
+        $stripped = $line;
+        $stripped =~ s/^[ \t]+//;
+
+        if ($prev_cont) {
+            if ($in_recipe) {
+                $line = "\t" . $stripped;
+            } else {
+                $line = " " . $stripped;
+            }
+            $prev_cont = ($line =~ /\\$/) ? 1 : 0;
+            push(@out, $line);
+            next;
+        }
+
+        if ($stripped =~ /^\./) {
+            $in_recipe = 0;
+            $prev_cont = ($line =~ /\\$/) ? 1 : 0;
+            push(@out, $stripped);
+            next;
+        }
+
+        if ($stripped =~ /^[A-Za-z0-9_]+[ \t]*[+?!=]?=/) {
+            $in_recipe = 0;
+            $prev_cont = ($line =~ /\\$/) ? 1 : 0;
+            push(@out, $stripped);
+            next;
+        }
+
+        if (&is_target_line($stripped)) {
+            $in_recipe = 1;
+            $prev_cont = ($line =~ /\\$/) ? 1 : 0;
+            push(@out, $stripped);
+            next;
+        }
+
+        if ($in_recipe) {
+            $line = "\t" . $stripped;
+            $prev_cont = ($line =~ /\\$/) ? 1 : 0;
+            push(@out, $line);
+            next;
+        }
+
+        $prev_cont = ($line =~ /\\$/) ? 1 : 0;
+        push(@out, $stripped);
+    }
+    close(IN);
+
+    open(OUT, ">$path") || die "fixtab: cannot write $path: $!\n";
+    foreach $line (@out) {
+        print OUT $line, "\n";
+    }
+    close(OUT);
+}
+
+sub is_target_line {
+    local($s) = @_;
+    local($colon_idx, $head);
+
+    return 0 if ($s eq '' || $s =~ /^#/ || $s =~ /^\./);
+
+    $colon_idx = index($s, ':');
+    return 0 if ($colon_idx < 0);
+
+    $head = substr($s, 0, $colon_idx);
+    return 0 if ($head =~ /=/);
+
+    return 1;
+}

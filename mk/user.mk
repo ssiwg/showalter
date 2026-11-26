@@ -23,7 +23,7 @@ _BASE_ULIB=     ${LIB_DIR}/libc.o ${LIB_DIR}/usys.o ${_ARCH_HELPR_OBJ} ${LIB_DIR
                 ${LIB_DIR}/vis.o ${LIB_DIR}/wait.o ${LIB_DIR}/getwd.o ${LIB_DIR}/wctype.o ${LIB_DIR}/wchar.o ${LIB_DIR}/setmode.o \
                 ${LIB_DIR}/strtoimax.o ${LIB_DIR}/strspn.o ${LIB_DIR}/strcoll.o \
                 ${LIB_DIR}/procname.o ${LIB_DIR}/locale.o ${LIB_DIR}/sysconf.o \
-                ${LIB_DIR}/fcntl.o
+                ${LIB_DIR}/fcntl.o $S/_stack_chk.o
 
 .if defined(EXTRA_ULIB) && !empty(EXTRA_ULIB)
 ULIB=           ${_BASE_ULIB} ${EXTRA_ULIB}
