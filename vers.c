@@ -7,9 +7,9 @@
 
 const char ostype[] = "SHW-UX";
 const char osrelease[] = "";
-const char sccs[] = "@(#)" "SHW-UX  (Showalter) #4: Thu Nov 26 15:12:21 EST 2026\n"
+const char sccs[] = "@(#)" "SHW-UX  (Showalter) #14: Thu Nov 26 20:33:08 EST 2026\n"
 "	walte@Zoidberg:/home/walte/os/showalter\n";
-const char version[] = "SHW-UX  (Showalter) #4: Thu Nov 26 15:12:21 EST 2026\n"
+const char version[] = "SHW-UX  (Showalter) #14: Thu Nov 26 20:33:08 EST 2026\n"
 "	walte@Zoidberg:/home/walte/os/showalter\n";
 const char buildinfo[] = "";
 const char kernel_ident[] = "Showalter";

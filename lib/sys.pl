@@ -68,6 +68,10 @@ if ($arch =~ /^vax/) {
     exec $^X, "$dir/depvax_sys.pl", @args or die "exec depvax_sys.pl: $!\n";
 } elsif ($arch =~ /^(riscv|rv64)/) {
     exec $^X, "$dir/deprv64gc_sys.pl", @args or die "exec deprv64gc_sys.pl: $!\n";
+} elsif ($arch =~ /^(pmax|mips)/) {
+    exec $^X, "$dir/deppmax_sys.pl", @args or die "exec deppmax_sys.pl: $!\n";
+
 } else {
-    die "Unsupported architecture '$arch' (set ARCH or MACHINE to vax-* or riscv64)\n";
+    die "Unsupported architecture '$arch' (set ARCH or MACHINE to vax-*, riscv64, or pmax)\n";
+
 }

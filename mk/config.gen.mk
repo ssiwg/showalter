@@ -2,8 +2,8 @@
 
 MACHINE=	rv64gc-virt
 IDENT=		Showalter
-TOOLPREFIX=		riscv64-linux-gnu-
-QEMU=		qemu-system-riscv64
+TOOLPREFIX=		mips-linux-gnu-
+QEMU=		qemu-system-mips64
 CPUS=		3
 XV6_OPT_SMP=	1
 XV6_OPT_VIRTIO_BLK=	1
