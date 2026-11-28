@@ -1,8 +1,4 @@
 BEGIN {
-  print "/* -- do not edit! */";
-  print "";
-  print "/* -- do not edit! */" > gen_mk;
-  print "" > gen_mk;
 }
 
 function trim(s) {

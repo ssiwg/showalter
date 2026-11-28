@@ -1,0 +1,56 @@
+/* Kernel object and assembly lists for mips64eb */
+{
+    kern_asm = (
+        "locore.o",
+        "swtch.o",
+        "trampoline.o",
+        "kernelvec.o",
+        "helpr.o"
+
+    );
+
+    kern_arch_objs = (
+        "hal.o",
+        "dev/uart.o",
+
+        "bootargs.o",
+        "vm/vm_page.o",
+        "vm/vm_map.o",
+        "machdep.o",
+        "kern/trap.o"
+    );
+
+
+    kern_sys_objs = (
+        "kern/machdep.o",
+        "dev/cons.o",
+        "kern/subr_prf.o",
+        "kern/kern_lock.o",
+        "kern/subr_string.o",
+        "kern/init_main.o",
+        "kern/init_main_boothowto.o",
+        "kern/kern_sig.o",
+        "kern/trap.o",
+        "kern/syscalls.o",
+        "kern/kern_proc.o",
+        "kern/vfs_bio.o",
+        "ufs/ffs/ffs_alloc.o",
+        "kern/vfs_syscalls.o",
+        "ufs/ffs/ffs_vfsops.o",
+        "ufs/ffs/ffs_log.o",
+
+        "kern/kern_lockmgr.o",
+        "kern/kern_descrip.o",
+
+        "miscfs/fifofs/fifo_vnops.o",
+        "kern/kern_exec.o",
+        "kern/sys_generic.o",
+        "kern/kern_time.o",
+        "dev/plic.o",
+        "dev/virtio_disk.o",
+        "kern/kern_sysctl.o",
+        "kern/imgact_elf.o",
+        "kern/imgact_bang.o",
+        "_stack_chk.o"
+    );
+}

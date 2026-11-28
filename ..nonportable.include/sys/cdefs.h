@@ -2,7 +2,7 @@
 #define _SYS_CDEFS_H_
 
 #ifndef __NP_NOHOST
-#include_next <sys/cdefs.h>
+#include__np <sys/cdefs.h>
 #endif
 
 #ifndef __P

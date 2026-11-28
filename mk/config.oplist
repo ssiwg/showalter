@@ -1,0 +1,38 @@
+/* Kernel, paths, and virtualization configuration for mips64eb */
+{
+    S = "sys";
+    H = "head";
+    L = "lib";
+    B = "bin";
+    E = "etc";
+    U_DIR = "user";
+
+
+    config_file = ".config";
+    gen_mk = "mk/config.gen.mk";
+    opt_hdr = "head/sys/opt_config.h";
+
+    ver_hdr = "head/sys/ver.h";
+    ver_script = "sys/conf/newvers.sh";
+    cfg_awk = "mk/genconfig.awk";
+
+    shadow_lst = "incl.shadow.lst";
+    shadow_gen = "mk/shadow.gen.mk";
+    shadow_awk = "mk/parse_shadow.awk";
+
+
+    arch = "mips64eb";
+    machine = "malta";
+    kernconf = "GENERIC";
+    default_machine = "malta";
+    virt_backend = "qemu";
+
+    U = False;
+    shell = "/bin/sh";
+    shldir = "";
+    shldir_subdir = False;
+
+    vax_mem_mb = "128";
+    cpus = "1";
+    min_qemu_version = "";
+}

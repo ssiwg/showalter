@@ -5,14 +5,14 @@
 #include <sys/types.h>
 #include <sys/param.h>
 
-const char ostype[] = "SHW-UX";
+const char ostype[] = "Schwelsph";
 const char osrelease[] = "";
-const char sccs[] = "@(#)" "SHW-UX  (Showalter) #14: Thu Nov 26 20:33:08 EST 2026\n"
+const char sccs[] = "@(#)" "Schwelsph  (GENERIC) #19: Fri Nov 27 19:59:44 EST 2026\n"
 "	walte@Zoidberg:/home/walte/os/showalter\n";
-const char version[] = "SHW-UX  (Showalter) #14: Thu Nov 26 20:33:08 EST 2026\n"
+const char version[] = "Schwelsph  (GENERIC) #19: Fri Nov 27 19:59:44 EST 2026\n"
 "	walte@Zoidberg:/home/walte/os/showalter\n";
 const char buildinfo[] = "";
-const char kernel_ident[] = "Showalter";
+const char kernel_ident[] = "GENERIC";
 const char copyright[] = "(c)Copyright 2026 Dayton Elliot Walters <dew@garlitz.net>\n"
 "(c)Copyright 1979, 1980, 1983, 1985-1993 The Regents of the Univ. of California\n"
 "(c)Copyright 1985, 1986, 1988, 1989-2026 Massachusetts Institute of Technology\n"

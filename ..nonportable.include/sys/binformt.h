@@ -1,4 +1,6 @@
-/*- copyrights; */
+/*
+ * Copyright (c) project contributors. All rights reserved.
+ */
 
 #ifndef _SYS_BINFORMT_H_
 #define	_SYS_BINFORMT_H_

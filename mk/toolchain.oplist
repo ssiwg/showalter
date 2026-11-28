@@ -1,0 +1,3 @@
+/* Optional toolchain overrides; leave empty so options.oplist and GNUcompile.oplist control tools */
+{
+}

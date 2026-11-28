@@ -1,0 +1,74 @@
+/* Userland library objects, skipped test binaries, and fallback programs */
+{
+
+    lib_dir = "lib";
+    bin_dir = "bin";
+    head_dir = "head";
+
+    etc_dir = "etc";
+    user_ld_name = "user.ld";
+
+    base_lib_objs = (
+        "libc.o",
+        "usys.o",
+        "malloc.o",
+
+        "getopt.o",
+        "stdlib.o",
+
+        "fnmatch.o",
+        "environ.o",
+        "isatty.o",
+        "string.o",
+        "crypt.o",
+        "passwd.o",
+        "dir.o",
+        "stdio.o",
+        "access.o",
+        "ctype.o",
+        "errno.o",
+        "glob.o",
+        "resource.o",
+        "signal.o",
+        "time.o",
+        "times.o",
+
+        "strsignal.o",
+        "vis.o",
+
+        "wait.o",
+        "getwd.o",
+        "wctype.o",
+        "wchar.o",
+        "setmode.o",
+        "strtoimax.o",
+
+        "strspn.o",
+
+        "strcoll.o",
+        "procname.o",
+        "locale.o",
+        "sysconf.o",
+        "fcntl.o"
+    );
+
+    lib_srcs = "ulib.c printf.c umalloc.c";
+    skip_progs = "usertests.c stressfs.c forktest.c logstress.c zombie.c forphan.c dorphan.c";
+
+    fallback_progs = (
+        "_cat",
+        "_echo",
+        "_grep",
+        "_init",
+        "_kill",
+        "_ln",
+        "_ls",
+        "_mkdir",
+        "_rm",
+        "_sh",
+        "_grind",
+        "_wc",
+        "_sync",
+        "_uname"
+    );
+}

@@ -228,7 +228,7 @@ cwd=$(dirname "$0")
 copyright="$(cat "${cwd}/copyright")"
 osrelcmd=${cwd}/osrelease.sh
 
-ost="SHW-UX"
+ost="Schwelsph"
 osr=$(sh $osrelcmd)
 
 fullversion="${ost} ${osr} (${id})${reproversion}\n"

@@ -2,7 +2,7 @@
 #define _STDIO_H_
 
 #ifndef __NP_NOHOST
-#include_next <stdio.h>
+#include__np <stdio.h>
 #else
 
 #include <sys/types.h>

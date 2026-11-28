@@ -1,0 +1,23 @@
+#include "GNUcompile.oplist" 
+
+{
+    arch = "mips64eb";
+    arch_dir = "arch/pmax";
+    machine = "malta";
+    std = "c89";
+    pedantic = True;
+    virtualize = True;
+    debug_stub = False;
+
+    ccs = "GNUcompile"; /* turns into GNUcompile.cc, etc, using GNUcompile.oplist to define stuff */
+    emulbin = "qemu-system-mips64";
+    emulmem = "128M";
+    gdbport = "26000";
+    stagedirs = (
+        "stage/bin",
+
+        "stage/etc",
+        "stage/usr",
+        "stage/boot/kernel"
+    );
+}

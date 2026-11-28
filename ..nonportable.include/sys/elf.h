@@ -1,4 +1,6 @@
-/*- copyrights; */
+/*
+ * Copyright (c) project contributors. All rights reserved.
+ */
 
 #ifndef _SYS_ELF_H_
 #define	_SYS_ELF_H_

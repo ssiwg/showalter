@@ -1,0 +1,41 @@
+/* The GNU Compiler Collection and binutils toolchain */
+
+{
+    _gnu = "";
+
+    _prefix = "mips-linux-gnu-";
+
+    GNUcompile = {
+        /* Core compilers */
+        cc          = _gnu _prefix"gcc";
+        cxx         = _gnu _prefix"g++";
+        cpp         = _gnu _prefix"cpp";
+        ada         = _gnu _prefix"gnat";
+        fortran     = _gnu _prefix"gfortran";
+        go          = _gnu _prefix"gccgo";
+        objc        = _gnu _prefix"gcc";
+
+        /* Assembler, linker, and binary utilities */
+        as          = _gnu _prefix"as";
+        ld          = _gnu _prefix"ld";
+
+        ld_gold     = _gnu _prefix"ld.gold";
+        ar          = _gnu _prefix"ar";
+        ranlib      = _gnu _prefix"ranlib";
+        nm          = _gnu _prefix"nm";
+        strip       = _gnu _prefix"strip";
+        objcopy     = _gnu _prefix"objcopy";
+
+        objdump     = _gnu _prefix"objdump";
+        readelf     = _gnu _prefix"readelf";
+        size        = _gnu _prefix"size";
+        strings     = _gnu _prefix"strings";
+
+        /* Compiler and linker flags */
+        flags       = "-O2 -g -Wall -Wno-old-style-definition";
+        cxxflags    = "-O2 -g -Wall -Wextra";
+        cflags_warn = "-Wall -Wextra -Wno-old-style-definition";
+        cflags_opt  = "-O2 -g";
+        ldflags     = "";
+    };
+}
